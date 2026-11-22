@@ -113,4 +113,18 @@ public class Claim {
         }
     }
 
+    @PayloadRoot(namespace = NAME_SPACE_URI, localPart ="CancelClaimRequest")
+    @ResponsePayload
+    @SoapAction(SOAP_ACTION_PREFIX + "CancelClaimRequest")
+    public CancelClaimResponse cancelClaim(@RequestPayload CancelClaimRequest request){
+        try {
+            CancelClaimUseCase useCase = new CancelClaimUseCase(claimRepository, ownerRepository);
+            return useCase.execute(request.getClaimId(), ClaimOperationReason.valueOf(request.getReason().name()), request.getParticipant())
+                    .fold(notification -> {throw new SoapFaultException("Invalid request", notification);},
+                    DtoToCancelClaimResponseMapper::getCancelResponse);
+        } catch (Exception e){
+            throw HandleError.handleError(e);
+        }
+    }
+
 }

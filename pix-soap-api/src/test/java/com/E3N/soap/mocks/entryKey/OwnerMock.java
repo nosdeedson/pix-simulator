@@ -32,7 +32,7 @@ public abstract class OwnerMock {
     }
 
     public static Owner createOwner(TypePerson typePerson, Reason reason, TypeKey typeKey) {
-        var key = EntryKey.getInstance(RandomKeysMock.randomEmails(), TypeKey.EMAIL, Reason.USER_REQUESTED, UUID.randomUUID().toString());
+        var key = getEntryKey(reason, typeKey);
         var account = Account.getInstance(RandomAccountMock.randomBranch(), RandomAccountMock.randomAccountNumber(), RandomParticipant.getParticipant(), AccountType.CACC, RandomDateMock.getRandomStringDateWithoutTimeZone(), key);
         if (typePerson.equals(TypePerson.LEGAL_PERSON)) {
             return Owner.getInstance(RandomValidName.randomValidCompanyName(), RandomValidName.randomValidCompanyName(), RandomCNPJMock.getRandomCNPJ(), TypePerson.LEGAL_PERSON, account);
