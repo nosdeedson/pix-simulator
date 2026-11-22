@@ -9,6 +9,7 @@ import com.E3N.pix.domain.modules.ownership.owner.Owner;
 import com.E3N.pix.domain.shared.TypeKey;
 import com.E3N.pix.domain.shared.TypePerson;
 import com.E3N.pix.domain.validation.Notification;
+import com.E3N.pix.service.Either;
 import com.E3N.pix.service.claim.enums.ClaimOperationReason;
 
 import java.time.Instant;
@@ -86,6 +87,24 @@ public class ClaimService {
         } else {
             throw new RuntimeException("The operation does not match any requirement.");
         }
+    }
+
+    public Notification canComplete(Claim claim, String participantRequest){
+        if (!claim.getClaimerParticipant().equals(participantRequest)) {
+            return Notification.create("Conflict", 409, "Participant can not complete the claim.");
+        }
+        if (claim.getStatus().equals(StatusClaim.CONFIRMED)
+                && (claim.getType().equals(TypeClaim.OWNERSHIP) && claim.completionPeriodEnded())
+            || claim.getType().equals(TypeClaim.PORTABILITY)
+        ){
+            return null;
+        }
+        return Notification.create("Conflict", 409, "The current status of the claim not allow this operation.");
+    }
+
+    public void completeClaim(Claim claim, Owner donor, Owner claimer){
+        var transferringKey = donor.removingKey(claim.getKeyClaimed());
+        this.transferKey(claimer, transferringKey, claim);
     }
 
     /**
