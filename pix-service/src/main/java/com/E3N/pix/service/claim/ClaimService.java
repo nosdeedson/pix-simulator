@@ -93,9 +93,10 @@ public class ClaimService {
         if (!claim.getClaimerParticipant().equals(participantRequest)) {
             return Notification.create("Conflict", 409, "Participant can not complete the claim.");
         }
-        if (claim.getStatus().equals(StatusClaim.CONFIRMED)
-                && (claim.getType().equals(TypeClaim.OWNERSHIP) && claim.completionPeriodEnded())
-            || claim.getType().equals(TypeClaim.PORTABILITY)
+        if(!claim.getStatus().equals(StatusClaim.CONFIRMED)){
+            return Notification.create("Conflict", 409, "Status Claim must be CONFIRMED to complete it.");
+        }
+        if ( (claim.getType().equals(TypeClaim.OWNERSHIP) && claim.completionPeriodEnded()) || claim.getType().equals(TypeClaim.PORTABILITY)
         ){
             return null;
         }
