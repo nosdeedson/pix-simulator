@@ -127,4 +127,18 @@ public class Claim {
         }
     }
 
+    @PayloadRoot(namespace = NAME_SPACE_URI, localPart = "CompleteClaimRequest")
+    @ResponsePayload
+    @SoapAction(SOAP_ACTION_PREFIX + "CompleteClaimRequest")
+    public CompleteClaimResponse completeClaim(@RequestPayload CompleteClaimRequest request){
+        try {
+            CompleteClaimUseCase useCase = new CompleteClaimUseCase(claimRepository, ownerRepository);
+            return useCase.execute(request.getClaimId(), request.getParticipant())
+                    .fold(notification -> {throw new SoapFaultException("Invalid request", notification);},
+                            DtoToCompleteClaimResponseMapper::getResponse);
+        } catch (Exception e) {
+            throw HandleError.handleError(e);
+        }
+    }
+
 }
