@@ -1,0 +1,92 @@
+package com.E3N.pix.domain.modules.fundsRecovery;
+
+import com.E3N.pix.domain.Entity;
+import com.E3N.pix.domain.validation.Notification;
+
+public class FundsRecovery extends Entity {
+
+    private String email;
+    private String phone;
+    private String rootTransactionId;
+    private SituationType situationType;
+    private String reportDetails;
+    private String trackingGraphParametersId;
+    private Notification notification;
+
+    private FundsRecovery(
+            String email,
+            String phone,
+            String rootTransactionId,
+            SituationType situationType,
+            String reportDetails,
+            String trackingGraphParametersId
+    ) {
+        this.email = email;
+        this.phone = phone;
+        this.rootTransactionId = rootTransactionId;
+        this.situationType = situationType;
+        this.reportDetails = reportDetails;
+        this.trackingGraphParametersId = trackingGraphParametersId;
+        validate();
+    }
+
+    public static FundsRecovery getInstance(
+            String email,
+            String phone,
+            String rootTransactionId,
+            SituationType situationType,
+            String reportDetails,
+            String trackingGraphParametersId
+    ) {
+        return new FundsRecovery(
+                email,
+                phone,
+                rootTransactionId,
+                situationType,
+                reportDetails,
+                trackingGraphParametersId
+        );
+    }
+
+    @Override
+    protected void validate() {
+        this.notification = Notification.create();
+        this.notification = (Notification) new FundsRecoveryValidator(this).validate();
+        if (this.notification.hasError()) {
+            this.email = null;
+            this.phone = null;
+            this.reportDetails = null;
+            this.rootTransactionId = null;
+            this.trackingGraphParametersId = null;
+            this.situationType = null;
+        }
+    }
+
+    public String getRootTransactionId() {
+        return rootTransactionId;
+    }
+
+    public SituationType getSituationType() {
+        return situationType;
+    }
+
+    public String getReportDetails() {
+        return reportDetails;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public String getTrackingGraphParametersId() {
+        return trackingGraphParametersId;
+    }
+
+    public Notification getNotification() {
+        return notification;
+    }
+}
