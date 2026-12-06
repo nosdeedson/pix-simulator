@@ -29,7 +29,7 @@ public class TrackingGraphParameter extends Entity {
         validate();
     }
 
-    public TrackingGraphParameter getInstance(
+    public static TrackingGraphParameter getInstance(
             FlowType flowType,
             BigDecimal minTransactionAmount,
             Integer maxTransactions,

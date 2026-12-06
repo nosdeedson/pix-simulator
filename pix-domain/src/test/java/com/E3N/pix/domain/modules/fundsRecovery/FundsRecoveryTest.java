@@ -61,7 +61,4 @@ public class FundsRecoveryTest extends UnitTest {
         );
         Assertions.assertFalse(fundsRecovery.getNotification().hasError());
     }
-
-
-
 }
