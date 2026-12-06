@@ -23,11 +23,11 @@ public class FundsRecoveryValidator extends Validator {
     @Override
     public ValidationHandler validate() {
         if (!pattern.matcher(fundsRecovery.getRootTransactionId()).matches())
-            validationHandler().append(new Violation("EndToEndId is not a valid", "rootTransactionId", "FundsRecovery.rootTransactionId"));
-        if (ValidateEmail.isValid(fundsRecovery.getEmail()))
-            validationHandler().append(new Violation("Email is not a valid", "email", "FundsRecovery.emaiil"));
-        if (ValidatePhone.isValid(fundsRecovery.getPhone()))
-            validationHandler().append("Phone is not valid", "phone", "FundsRecovery.phone");
+            validationHandler().append(new Violation("EndToEndId is not valid.", "rootTransactionId", "FundsRecovery.rootTransactionId"));
+        if (!ValidateEmail.isValid(fundsRecovery.getEmail()))
+            validationHandler().append(new Violation("Email is not valid.", "email", "FundsRecovery.emaiil"));
+        if (!ValidatePhone.isValid(fundsRecovery.getPhone()))
+            validationHandler().append( new Violation("Phone is not valid", "phone", "FundsRecovery.phone"));
 
         return validationHandler();
     }
