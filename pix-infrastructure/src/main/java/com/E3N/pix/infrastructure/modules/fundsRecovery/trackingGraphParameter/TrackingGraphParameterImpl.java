@@ -2,11 +2,14 @@ package com.E3N.pix.infrastructure.modules.fundsRecovery.trackingGraphParameter;
 
 import com.E3N.pix.domain.modules.trackingGraphParameter.TrackingGraphParameter;
 import com.E3N.pix.domain.modules.trackingGraphParameter.TrackingGraphParameterRepositoryInterface;
+import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+
+@Component
 public class TrackingGraphParameterImpl implements TrackingGraphParameterRepositoryInterface {
 
     private final TrackingGraphParameterJPARepository graphParameterJPARepository;

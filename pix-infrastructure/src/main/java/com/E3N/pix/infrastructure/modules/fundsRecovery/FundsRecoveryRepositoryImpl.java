@@ -2,11 +2,13 @@ package com.E3N.pix.infrastructure.modules.fundsRecovery;
 
 import com.E3N.pix.domain.modules.fundsRecovery.FundsRecovery;
 import com.E3N.pix.domain.modules.fundsRecovery.FundsRecoveryRepositoryInterface;
+import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+@Component
 public class FundsRecoveryRepositoryImpl implements FundsRecoveryRepositoryInterface {
 
     private final FundsRecoveryJPARepository fundsRecoveryRepository;

@@ -41,6 +41,7 @@ public class TrackingGraphParameterJPAEntity extends GenericEntity {
         tgp.maxHops = tracking.getMaxHops();
         tgp.maxTransactions = tracking.getMaxTransactions();
         tgp.minTransactionAmount = tracking.getMinTransactionAmount();
+        tgp.hopWindow = tracking.getHopWindow();
         return tgp;
     }
 

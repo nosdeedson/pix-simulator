@@ -3,10 +3,10 @@ package com.E3N.pix.infrastructure.modules.fundsRecovery;
 import com.E3N.pix.domain.modules.fundsRecovery.FundsRecovery;
 import com.E3N.pix.domain.modules.fundsRecovery.SituationType;
 import com.E3N.pix.infrastructure.GenericEntity;
-import jakarta.persistence.Column;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
+import jakarta.persistence.*;
 
+@Entity(name = "FundsRecovery")
+@Table(name = "funds_recovery")
 public class FundsRecoveryJPAEntity extends GenericEntity {
 
     @Column(nullable = false)
