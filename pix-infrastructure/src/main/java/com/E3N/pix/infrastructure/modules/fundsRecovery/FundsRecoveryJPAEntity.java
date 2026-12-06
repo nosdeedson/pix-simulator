@@ -1,0 +1,111 @@
+package com.E3N.pix.infrastructure.modules.fundsRecovery;
+
+import com.E3N.pix.domain.modules.fundsRecovery.FundsRecovery;
+import com.E3N.pix.domain.modules.fundsRecovery.SituationType;
+import com.E3N.pix.infrastructure.GenericEntity;
+import jakarta.persistence.Column;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+
+public class FundsRecoveryJPAEntity extends GenericEntity {
+
+    @Column(nullable = false)
+    private String email;
+
+    @Column(nullable = false)
+    private String phone;
+
+    @Column(name = "root_transaction_id", nullable = false)
+    private String rootTransactionId;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "situation_type", nullable = false)
+    private SituationType situationType;
+
+    @Column(name = "report_details", nullable = false)
+    private String reportDetails;
+
+    @Column(name = "trancking_graph_paramenters_id")
+    private String trackingGraphParametersId;
+
+    public FundsRecoveryJPAEntity() {
+    }
+
+    public static FundsRecovery toDomain(FundsRecoveryJPAEntity jpaEntity){
+        return FundsRecovery.getInstance(
+                jpaEntity.getId(),
+                jpaEntity.getCreatedAt(),
+                jpaEntity.getUpdatedAt(),
+                jpaEntity.getDeletedAt(),
+                jpaEntity.email,
+                jpaEntity.getPhone(),
+                jpaEntity.getRootTransactionId(),
+                jpaEntity.getSituationType(),
+                jpaEntity.reportDetails,
+                jpaEntity.getTrackingGraphParametersId()
+        );
+    }
+
+    public static FundsRecoveryJPAEntity from(FundsRecovery fundsRecovery){
+        var fr = new FundsRecoveryJPAEntity();
+        fr.setId(fundsRecovery.getId().toString());
+        fr.setCreatedAt(fundsRecovery.getCreatedAt());
+        fr.setUpdatedAt(fundsRecovery.getUpdatedAt());
+        fr.setDeletedAt(fr.getDeletedAt());
+        fr.email = fundsRecovery.getEmail();
+        fr.phone = fundsRecovery.getPhone();
+        fr.reportDetails = fundsRecovery.getReportDetails();
+        fr.rootTransactionId = fundsRecovery.getRootTransactionId();
+        fr.situationType = fundsRecovery.getSituationType();
+        fr.trackingGraphParametersId = fundsRecovery.getTrackingGraphParametersId();
+        return fr;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+    public String getRootTransactionId() {
+        return rootTransactionId;
+    }
+
+    public void setRootTransactionId(String rootTransactionId) {
+        this.rootTransactionId = rootTransactionId;
+    }
+
+    public SituationType getSituationType() {
+        return situationType;
+    }
+
+    public void setSituationType(SituationType situationType) {
+        this.situationType = situationType;
+    }
+
+    public String getReportDetails() {
+        return reportDetails;
+    }
+
+    public void setReportDetails(String reportDetails) {
+        this.reportDetails = reportDetails;
+    }
+
+    public String getTrackingGraphParametersId() {
+        return trackingGraphParametersId;
+    }
+
+    public void setTrackingGraphParametersId(String trackingGraphParametersId) {
+        this.trackingGraphParametersId = trackingGraphParametersId;
+    }
+}

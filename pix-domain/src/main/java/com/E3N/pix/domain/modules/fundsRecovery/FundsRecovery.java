@@ -3,6 +3,9 @@ package com.E3N.pix.domain.modules.fundsRecovery;
 import com.E3N.pix.domain.Entity;
 import com.E3N.pix.domain.validation.Notification;
 
+import java.time.Instant;
+import java.util.UUID;
+
 public class FundsRecovery extends Entity {
 
     private String email;
@@ -12,6 +15,16 @@ public class FundsRecovery extends Entity {
     private String reportDetails;
     private String trackingGraphParametersId;
     private Notification notification;
+
+    private FundsRecovery(UUID id, Instant createdAt, Instant updatedAt, Instant deletedAt, String email, String phone, String rootTransactionId, SituationType situationType, String reportDetails, String trackingGraphParametersId) {
+        super(id, createdAt, updatedAt, deletedAt);
+        this.email = email;
+        this.phone = phone;
+        this.rootTransactionId = rootTransactionId;
+        this.situationType = situationType;
+        this.reportDetails = reportDetails;
+        this.trackingGraphParametersId = trackingGraphParametersId;
+    }
 
     private FundsRecovery(
             String email,
@@ -28,6 +41,32 @@ public class FundsRecovery extends Entity {
         this.reportDetails = reportDetails;
         this.trackingGraphParametersId = trackingGraphParametersId;
         validate();
+    }
+
+    public static FundsRecovery getInstance(
+            String id,
+            Instant createdAt,
+            Instant updatedAt,
+            Instant deletedAt,
+            String email,
+            String phone,
+            String rootTransactionId,
+            SituationType situationType,
+            String reportDetails,
+            String trackingGraphParametersId
+    ) {
+        return new FundsRecovery(
+                UUID.fromString(id),
+                createdAt,
+                updatedAt,
+                deletedAt,
+                email,
+                phone,
+                rootTransactionId,
+                situationType,
+                reportDetails,
+                trackingGraphParametersId
+        );
     }
 
     public static FundsRecovery getInstance(

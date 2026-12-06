@@ -4,6 +4,8 @@ import com.E3N.pix.domain.Entity;
 import com.E3N.pix.domain.validation.Notification;
 
 import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.UUID;
 
 public class TrackingGraphParameter extends Entity {
 
@@ -13,6 +15,15 @@ public class TrackingGraphParameter extends Entity {
     private String hopWindow;
     private Integer maxHops;
     private Notification notification;
+
+    private TrackingGraphParameter(UUID id, Instant createdAt, Instant updatedAt, Instant deletedAt, FlowType flowType, BigDecimal minTransactionAmount, Integer maxTransactions, String hopWindow, Integer maxHops) {
+        super(id, createdAt, updatedAt, deletedAt);
+        this.flowType = flowType;
+        this.minTransactionAmount = minTransactionAmount;
+        this.maxTransactions = maxTransactions;
+        this.hopWindow = hopWindow;
+        this.maxHops = maxHops;
+    }
 
     private TrackingGraphParameter(
             FlowType flowType,
@@ -27,6 +38,30 @@ public class TrackingGraphParameter extends Entity {
         this.hopWindow = hopWindow;
         this.maxHops = maxHops;
         validate();
+    }
+
+    public static TrackingGraphParameter getInstance(
+            UUID id,
+            Instant createdAt,
+            Instant updatedAt,
+            Instant deletedAt,
+            FlowType flowType,
+            BigDecimal minTransactionAmount,
+            Integer maxTransactions,
+            String hopWindow,
+            Integer maxHops
+    ) {
+        return new TrackingGraphParameter(
+                id,
+                createdAt,
+                updatedAt,
+                deletedAt,
+                flowType,
+                minTransactionAmount,
+                maxTransactions,
+                hopWindow,
+                maxHops
+        );
     }
 
     public static TrackingGraphParameter getInstance(
