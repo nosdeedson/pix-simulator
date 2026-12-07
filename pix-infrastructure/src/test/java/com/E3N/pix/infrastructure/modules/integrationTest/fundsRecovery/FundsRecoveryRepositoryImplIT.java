@@ -1,10 +1,12 @@
 package com.E3N.pix.infrastructure.modules.integrationTest.fundsRecovery;
 
 import com.E3N.pix.domain.modules.fundsRecovery.FundsRecovery;
+import com.E3N.pix.domain.modules.fundsRecovery.FundsRecoveryStatus;
 import com.E3N.pix.domain.modules.fundsRecovery.SituationType;
 import com.E3N.pix.domain.modules.trackingGraphParameter.FlowType;
 import com.E3N.pix.domain.modules.trackingGraphParameter.TrackingGraphParameter;
 import com.E3N.pix.infrastructure.IntegrationTest;
+import com.E3N.pix.infrastructure.modules.fundsRecovery.FundsRecoveryJPAEntity;
 import com.E3N.pix.infrastructure.modules.fundsRecovery.FundsRecoveryRepositoryImpl;
 import com.E3N.test.Owner.RandomKeysMock;
 import com.E3N.test.fundsRecovery.ValidE2E;
@@ -13,6 +15,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.UUID;
 
 public class FundsRecoveryRepositoryImplIT extends IntegrationTest {
@@ -40,5 +43,50 @@ public class FundsRecoveryRepositoryImplIT extends IntegrationTest {
     @Test
     void givenInjection_shouldInstantiateRepository(){
         Assertions.assertNotNull(recoveryRepository);
+    }
+
+    @Test
+    void givenValidFundsRecovery_whenCalling_save_shouldSave(){
+        var saved = recoveryRepository.save(fundsRecovery);
+        var found = recoveryRepository.findById(saved.getId()).orElseThrow();
+        Assertions.assertInstanceOf(FundsRecovery.class, found);
+        Assertions.assertEquals(fundsRecovery.getId().toString(), found.getId().toString());
+    }
+
+    @Test
+    void givenValidFundsRecovery_whenCalling_save_shouldDelete(){
+        var expectedId = fundsRecovery.getId();
+        recoveryRepository.save(fundsRecovery);
+        recoveryRepository.delete(expectedId);
+        var none = recoveryRepository.findAll();
+        Assertions.assertInstanceOf(List.class, none);
+        Assertions.assertTrue(none.isEmpty());
+    }
+
+    @Test
+    void givenValidFundsRecovery_whenCalling_save_shouldFind(){
+        var expectedId = fundsRecovery.getId();
+        recoveryRepository.save(fundsRecovery);
+        var found = recoveryRepository.findById(expectedId).orElseThrow();
+        Assertions.assertInstanceOf(FundsRecovery.class, found);
+        Assertions.assertEquals(fundsRecovery.getId().toString(), found.getId().toString());
+    }
+
+    @Test
+    void givenValidFundsRecovery_whenCalling_save_shouldFindAll(){
+        recoveryRepository.save(fundsRecovery);
+        recoveryRepository.save(fundsRecovery);
+        var all = recoveryRepository.findAll();
+        Assertions.assertInstanceOf(List.class, all);
+        Assertions.assertFalse(all.isEmpty());
+    }
+
+    @Test
+    void givenValidFundsRecovery_whenCalling_save_shouldUpdate(){
+        recoveryRepository.save(fundsRecovery);
+        fundsRecovery.updateStatus(FundsRecoveryStatus.AWAITING_ANALYSIS);
+        var updated = recoveryRepository.findById(fundsRecovery.getId()).orElseThrow();
+        Assertions.assertInstanceOf(FundsRecovery.class, updated);
+        Assertions.assertEquals(FundsRecoveryStatus.AWAITING_ANALYSIS, updated.getStatus());
     }
 }

@@ -1,6 +1,7 @@
 package com.E3N.pix.infrastructure.modules.fundsRecovery;
 
 import com.E3N.pix.domain.modules.fundsRecovery.FundsRecovery;
+import com.E3N.pix.domain.modules.fundsRecovery.FundsRecoveryStatus;
 import com.E3N.pix.domain.modules.fundsRecovery.SituationType;
 import com.E3N.pix.infrastructure.GenericEntity;
 import jakarta.persistence.*;
@@ -28,6 +29,10 @@ public class FundsRecoveryJPAEntity extends GenericEntity {
     @Column(name = "trancking_graph_paramenters_id")
     private String trackingGraphParametersId;
 
+    @Column(name = "status")
+    @Enumerated(EnumType.STRING)
+    private FundsRecoveryStatus status;
+
     public FundsRecoveryJPAEntity() {
     }
 
@@ -42,7 +47,8 @@ public class FundsRecoveryJPAEntity extends GenericEntity {
                 jpaEntity.getRootTransactionId(),
                 jpaEntity.getSituationType(),
                 jpaEntity.reportDetails,
-                jpaEntity.getTrackingGraphParametersId()
+                jpaEntity.getTrackingGraphParametersId(),
+                jpaEntity.getStatus()
         );
     }
 
@@ -58,6 +64,7 @@ public class FundsRecoveryJPAEntity extends GenericEntity {
         fr.rootTransactionId = fundsRecovery.getRootTransactionId();
         fr.situationType = fundsRecovery.getSituationType();
         fr.trackingGraphParametersId = fundsRecovery.getTrackingGraphParametersId();
+        fr.setStatus(fundsRecovery.getStatus());
         return fr;
     }
 
@@ -107,5 +114,13 @@ public class FundsRecoveryJPAEntity extends GenericEntity {
 
     public void setTrackingGraphParametersId(String trackingGraphParametersId) {
         this.trackingGraphParametersId = trackingGraphParametersId;
+    }
+
+    public FundsRecoveryStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(FundsRecoveryStatus status) {
+        this.status = status;
     }
 }
