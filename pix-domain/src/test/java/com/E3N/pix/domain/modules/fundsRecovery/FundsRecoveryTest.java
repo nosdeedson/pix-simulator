@@ -37,6 +37,7 @@ public class FundsRecoveryTest extends UnitTest {
         );
         var fundsRecovery = FundsRecoveryMock.fundsRecoveryMock(
                 email,
+                FlowType.AUTOMATED,
                 phone,
                 e2e,
                 SituationType.ACCOUNT_TAKEOVER,
@@ -53,6 +54,7 @@ public class FundsRecoveryTest extends UnitTest {
     void givenValidAttributes_whenCalling_validate_shouldReturn_FundsRecovery(){
         var fundsRecovery = FundsRecoveryMock.fundsRecoveryMock(
                 RandomKeysMock.randomEmails(),
+                FlowType.AUTOMATED,
                 RandomKeysMock.randomPhone(),
                 FundsRecoveryMock.getEndToEndId(),
                 SituationType.ACCOUNT_TAKEOVER,

@@ -1,6 +1,5 @@
 package com.E3N.pix.infrastructure.modules.fundsRecovery.trackingGraphParameter;
 
-import com.E3N.pix.domain.modules.trackingGraphParameter.FlowType;
 import com.E3N.pix.domain.modules.trackingGraphParameter.TrackingGraphParameter;
 import com.E3N.pix.infrastructure.GenericEntity;
 import jakarta.persistence.*;
@@ -11,10 +10,6 @@ import java.util.UUID;
 @Entity(name = "TrackingGraphParameter")
 @Table(name = "tracking_graph_parameter")
 public class TrackingGraphParameterJPAEntity extends GenericEntity {
-
-    @Enumerated(EnumType.STRING)
-    @Column(name = "flow_type", nullable = false)
-    private FlowType flowType;
 
     @Column(name = "min_transactionAmount", nullable = false)
     private BigDecimal minTransactionAmount;
@@ -37,7 +32,6 @@ public class TrackingGraphParameterJPAEntity extends GenericEntity {
         tgp.setCreatedAt(tracking.getCreatedAt());
         tgp.setUpdatedAt(tracking.getUpdatedAt());
         tgp.setDeletedAt(tracking.getDeletedAt());
-        tgp.flowType = tracking.getFlowType();
         tgp.maxHops = tracking.getMaxHops();
         tgp.maxTransactions = tracking.getMaxTransactions();
         tgp.minTransactionAmount = tracking.getMinTransactionAmount();
@@ -51,20 +45,11 @@ public class TrackingGraphParameterJPAEntity extends GenericEntity {
                 jpaEntity.getCreatedAt(),
                 jpaEntity.getUpdatedAt(),
                 jpaEntity.getDeletedAt(),
-                jpaEntity.getFlowType(),
                 jpaEntity.getMinTransactionAmount(),
                 jpaEntity.getMaxTransactions(),
                 jpaEntity.getHopWindow(),
                 jpaEntity.getMaxHops()
         );
-    }
-
-    public FlowType getFlowType() {
-        return flowType;
-    }
-
-    public void setFlowType(FlowType flowType) {
-        this.flowType = flowType;
     }
 
     public BigDecimal getMinTransactionAmount() {

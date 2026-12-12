@@ -1,5 +1,6 @@
 package com.E3N.pix.domain.mocks.fundsRecovery;
 
+import com.E3N.pix.domain.modules.fundsRecovery.FlowType;
 import com.E3N.pix.domain.modules.fundsRecovery.FundsRecovery;
 import com.E3N.pix.domain.modules.fundsRecovery.SituationType;
 
@@ -13,6 +14,7 @@ public class FundsRecoveryMock {
 
     public static FundsRecovery fundsRecoveryMock(
             String email,
+            FlowType flowType,
             String phone,
             String e2e,
             SituationType situationType,
@@ -20,7 +22,7 @@ public class FundsRecoveryMock {
             String trackingGraphParametersId
     ) {
        return FundsRecovery.getInstance(
-               email, phone, e2e, situationType, reportDetails, trackingGraphParametersId
+               email, flowType, phone, e2e, situationType, reportDetails, trackingGraphParametersId
        );
     }
 

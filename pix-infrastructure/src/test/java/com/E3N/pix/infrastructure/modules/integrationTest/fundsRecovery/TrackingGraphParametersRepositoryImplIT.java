@@ -1,6 +1,6 @@
 package com.E3N.pix.infrastructure.modules.integrationTest.fundsRecovery;
 
-import com.E3N.pix.domain.modules.trackingGraphParameter.FlowType;
+import com.E3N.pix.domain.modules.fundsRecovery.FlowType;
 import com.E3N.pix.domain.modules.trackingGraphParameter.TrackingGraphParameter;
 import com.E3N.pix.infrastructure.IntegrationTest;
 import com.E3N.pix.infrastructure.modules.fundsRecovery.trackingGraphParameter.TrackingGraphParameterImpl;
@@ -15,7 +15,6 @@ import java.util.Optional;
 public class TrackingGraphParametersRepositoryImplIT extends IntegrationTest {
 
     TrackingGraphParameter trackingGraphParameter = TrackingGraphParameter.getInstance(
-            FlowType.AUTOMATED,
             BigDecimal.valueOf(200),
             5,
             "PT2H",

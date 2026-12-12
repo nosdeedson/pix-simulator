@@ -1,5 +1,6 @@
 package com.E3N.pix.infrastructure.modules.unitTest;
 
+import com.E3N.pix.domain.modules.fundsRecovery.FlowType;
 import com.E3N.pix.domain.modules.fundsRecovery.FundsRecovery;
 import com.E3N.pix.domain.modules.fundsRecovery.SituationType;
 import com.E3N.pix.infrastructure.UnitTest;
@@ -15,6 +16,7 @@ public class FundsRecoveryTest extends UnitTest {
 
     FundsRecovery fundsRecovery = FundsRecovery.getInstance(
             RandomKeysMock.randomEmails(),
+            FlowType.AUTOMATED,
             RandomKeysMock.randomPhone(),
             ValidE2E.getE2E(),
             SituationType.ACCOUNT_TAKEOVER,

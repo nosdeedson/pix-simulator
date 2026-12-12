@@ -45,4 +45,9 @@ public class FundsRecoveryRepositoryImpl implements FundsRecoveryRepositoryInter
         var updated = fundsRecoveryRepository.save(fr);
         return FundsRecoveryJPAEntity.toDomain(updated);
     }
+
+    @Override
+    public boolean findByRootTransactionId(String rootTransactionId) {
+        return fundsRecoveryRepository.existsByRootTransactionId(rootTransactionId);
+    }
 }

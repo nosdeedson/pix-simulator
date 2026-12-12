@@ -1,4 +1,4 @@
-package com.E3N.pix.domain.modules.trackingGraphParameter;
+package com.E3N.pix.domain.modules.fundsRecovery;
 
 public enum FlowType {
 

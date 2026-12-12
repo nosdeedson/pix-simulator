@@ -1,5 +1,6 @@
 package com.E3N.pix.infrastructure.modules.fundsRecovery;
 
+import com.E3N.pix.domain.modules.fundsRecovery.FlowType;
 import com.E3N.pix.domain.modules.fundsRecovery.FundsRecovery;
 import com.E3N.pix.domain.modules.fundsRecovery.FundsRecoveryStatus;
 import com.E3N.pix.domain.modules.fundsRecovery.SituationType;
@@ -9,6 +10,10 @@ import jakarta.persistence.*;
 @Entity(name = "FundsRecovery")
 @Table(name = "funds_recovery")
 public class FundsRecoveryJPAEntity extends GenericEntity {
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "flow_type", nullable = false)
+    private FlowType flowType;
 
     @Column(nullable = false)
     private String email;
@@ -43,6 +48,7 @@ public class FundsRecoveryJPAEntity extends GenericEntity {
                 jpaEntity.getUpdatedAt(),
                 jpaEntity.getDeletedAt(),
                 jpaEntity.email,
+                jpaEntity.getFlowType(),
                 jpaEntity.getPhone(),
                 jpaEntity.getRootTransactionId(),
                 jpaEntity.getSituationType(),
@@ -59,6 +65,7 @@ public class FundsRecoveryJPAEntity extends GenericEntity {
         fr.setUpdatedAt(fundsRecovery.getUpdatedAt());
         fr.setDeletedAt(fr.getDeletedAt());
         fr.email = fundsRecovery.getEmail();
+        fr.flowType = fundsRecovery.getFlowType();
         fr.phone = fundsRecovery.getPhone();
         fr.reportDetails = fundsRecovery.getReportDetails();
         fr.rootTransactionId = fundsRecovery.getRootTransactionId();
@@ -122,5 +129,9 @@ public class FundsRecoveryJPAEntity extends GenericEntity {
 
     public void setStatus(FundsRecoveryStatus status) {
         this.status = status;
+    }
+
+    public FlowType getFlowType() {
+        return flowType;
     }
 }

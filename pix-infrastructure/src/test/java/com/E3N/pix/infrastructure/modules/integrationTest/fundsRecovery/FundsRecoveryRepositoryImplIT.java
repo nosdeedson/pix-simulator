@@ -3,10 +3,9 @@ package com.E3N.pix.infrastructure.modules.integrationTest.fundsRecovery;
 import com.E3N.pix.domain.modules.fundsRecovery.FundsRecovery;
 import com.E3N.pix.domain.modules.fundsRecovery.FundsRecoveryStatus;
 import com.E3N.pix.domain.modules.fundsRecovery.SituationType;
-import com.E3N.pix.domain.modules.trackingGraphParameter.FlowType;
+import com.E3N.pix.domain.modules.fundsRecovery.FlowType;
 import com.E3N.pix.domain.modules.trackingGraphParameter.TrackingGraphParameter;
 import com.E3N.pix.infrastructure.IntegrationTest;
-import com.E3N.pix.infrastructure.modules.fundsRecovery.FundsRecoveryJPAEntity;
 import com.E3N.pix.infrastructure.modules.fundsRecovery.FundsRecoveryRepositoryImpl;
 import com.E3N.pix.infrastructure.modules.fundsRecovery.trackingGraphParameter.TrackingGraphParameterImpl;
 import com.E3N.test.Owner.RandomKeysMock;
@@ -14,7 +13,6 @@ import com.E3N.test.fundsRecovery.ValidE2E;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.util.Assert;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -24,6 +22,7 @@ public class FundsRecoveryRepositoryImplIT extends IntegrationTest {
 
     FundsRecovery fundsRecovery = FundsRecovery.getInstance(
             RandomKeysMock.randomEmails(),
+            FlowType.AUTOMATED,
             RandomKeysMock.randomPhone(),
             ValidE2E.getE2E(),
             SituationType.ACCOUNT_TAKEOVER,
@@ -32,7 +31,6 @@ public class FundsRecoveryRepositoryImplIT extends IntegrationTest {
     );
 
     TrackingGraphParameter trackingGraphParameter = TrackingGraphParameter.getInstance(
-            FlowType.AUTOMATED,
             BigDecimal.valueOf(200),
             5,
             "PT2H",
@@ -101,6 +99,7 @@ public class FundsRecoveryRepositoryImplIT extends IntegrationTest {
         var tracking = trackRepository.save(trackingGraphParameter);
         var funds = FundsRecovery.getInstance(
                 RandomKeysMock.randomEmails(),
+                FlowType.AUTOMATED,
                 RandomKeysMock.randomPhone(),
                 ValidE2E.getE2E(),
                 SituationType.ACCOUNT_TAKEOVER,
@@ -113,5 +112,20 @@ public class FundsRecoveryRepositoryImplIT extends IntegrationTest {
         Assertions.assertNotNull(recoveryFromBD);
         Assertions.assertNotNull(tracked);
         Assertions.assertEquals(tracking.getId().toString(), tracked.getId().toString());
+    }
+
+    @Test
+    void givenValidFundsRecovery_whenCalling_existsByRootTransactionId_shouldFind(){
+        recoveryRepository.save(fundsRecovery);
+        var found = recoveryRepository.findByRootTransactionId(fundsRecovery.getRootTransactionId());
+        Assertions.assertTrue(found);
+    }
+
+    @Test
+    void givenValidFundsRecovery_whenCalling_existsByRootTransactionId_shouldNotFindWithNoExistentRootTransactionId(){
+        var noExistentRootTransactionId = ValidE2E.getE2E();
+        recoveryRepository.save(fundsRecovery);
+        var found = recoveryRepository.findByRootTransactionId(noExistentRootTransactionId);
+        Assertions.assertFalse(found);
     }
 }

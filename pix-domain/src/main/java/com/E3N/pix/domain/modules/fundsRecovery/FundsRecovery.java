@@ -9,6 +9,7 @@ import java.util.UUID;
 public class FundsRecovery extends Entity {
 
     private String email;
+    private FlowType flowType;
     private String phone;
     private String rootTransactionId;
     private SituationType situationType;
@@ -17,22 +18,35 @@ public class FundsRecovery extends Entity {
     private FundsRecoveryStatus status;
     private Notification notification;
 
-    private FundsRecovery(UUID id, Instant createdAt, Instant updatedAt, Instant deletedAt, String email, String phone,
-                          String rootTransactionId, SituationType situationType, String reportDetails, String trackingGraphParametersId,
-        FundsRecoveryStatus status
+    private FundsRecovery(
+            UUID id,
+            Instant createdAt,
+            Instant updatedAt,
+            Instant deletedAt,
+            String email,
+            FlowType flowType,
+            String phone,
+            String rootTransactionId,
+            SituationType situationType,
+            String reportDetails,
+            String trackingGraphParametersId,
+            FundsRecoveryStatus status
     ) {
         super(id, createdAt, updatedAt, deletedAt);
         this.email = email;
+        this.flowType = flowType;
         this.phone = phone;
         this.rootTransactionId = rootTransactionId;
         this.situationType = situationType;
         this.reportDetails = reportDetails;
         this.trackingGraphParametersId = trackingGraphParametersId;
         this.status = status;
+
     }
 
     private FundsRecovery(
             String email,
+            FlowType flowType,
             String phone,
             String rootTransactionId,
             SituationType situationType,
@@ -40,6 +54,7 @@ public class FundsRecovery extends Entity {
             String trackingGraphParametersId
     ) {
         this.email = email;
+        this.flowType = flowType;
         this.phone = phone;
         this.rootTransactionId = rootTransactionId;
         this.situationType = situationType;
@@ -55,6 +70,7 @@ public class FundsRecovery extends Entity {
             Instant updatedAt,
             Instant deletedAt,
             String email,
+            FlowType flowType,
             String phone,
             String rootTransactionId,
             SituationType situationType,
@@ -68,6 +84,7 @@ public class FundsRecovery extends Entity {
                 updatedAt,
                 deletedAt,
                 email,
+                flowType,
                 phone,
                 rootTransactionId,
                 situationType,
@@ -79,6 +96,7 @@ public class FundsRecovery extends Entity {
 
     public static FundsRecovery getInstance(
             String email,
+            FlowType flowType,
             String phone,
             String rootTransactionId,
             SituationType situationType,
@@ -87,6 +105,7 @@ public class FundsRecovery extends Entity {
     ) {
         return new FundsRecovery(
                 email,
+                flowType,
                 phone,
                 rootTransactionId,
                 situationType,
@@ -95,7 +114,7 @@ public class FundsRecovery extends Entity {
         );
     }
 
-    public void updateStatus(FundsRecoveryStatus status){
+    public void updateStatus(FundsRecoveryStatus status) {
         this.status = status;
     }
 
@@ -105,6 +124,7 @@ public class FundsRecovery extends Entity {
         this.notification = (Notification) new FundsRecoveryValidator(this).validate();
         if (this.notification.hasError()) {
             this.email = null;
+            this.flowType = null;
             this.phone = null;
             this.reportDetails = null;
             this.rootTransactionId = null;
@@ -127,6 +147,10 @@ public class FundsRecovery extends Entity {
 
     public String getEmail() {
         return email;
+    }
+
+    public FlowType getFlowType() {
+        return flowType;
     }
 
     public String getPhone() {

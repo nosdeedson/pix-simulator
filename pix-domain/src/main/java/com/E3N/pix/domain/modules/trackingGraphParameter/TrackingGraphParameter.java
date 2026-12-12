@@ -1,6 +1,7 @@
 package com.E3N.pix.domain.modules.trackingGraphParameter;
 
 import com.E3N.pix.domain.Entity;
+import com.E3N.pix.domain.modules.fundsRecovery.FlowType;
 import com.E3N.pix.domain.validation.Notification;
 
 import java.math.BigDecimal;
@@ -9,16 +10,23 @@ import java.util.UUID;
 
 public class TrackingGraphParameter extends Entity {
 
-    private FlowType flowType;
     private BigDecimal minTransactionAmount;
     private Integer maxTransactions;
     private String hopWindow;
     private Integer maxHops;
     private Notification notification;
 
-    private TrackingGraphParameter(UUID id, Instant createdAt, Instant updatedAt, Instant deletedAt, FlowType flowType, BigDecimal minTransactionAmount, Integer maxTransactions, String hopWindow, Integer maxHops) {
+    private TrackingGraphParameter(
+            UUID id,
+            Instant createdAt,
+            Instant updatedAt,
+            Instant deletedAt,
+            BigDecimal minTransactionAmount,
+            Integer maxTransactions,
+            String hopWindow,
+            Integer maxHops
+    ) {
         super(id, createdAt, updatedAt, deletedAt);
-        this.flowType = flowType;
         this.minTransactionAmount = minTransactionAmount;
         this.maxTransactions = maxTransactions;
         this.hopWindow = hopWindow;
@@ -26,13 +34,11 @@ public class TrackingGraphParameter extends Entity {
     }
 
     private TrackingGraphParameter(
-            FlowType flowType,
             BigDecimal minTransactionAmount,
             Integer maxTransactions,
             String hopWindow,
             Integer maxHops
     ) {
-        this.flowType = flowType;
         this.minTransactionAmount = minTransactionAmount;
         this.maxTransactions = maxTransactions;
         this.hopWindow = hopWindow;
@@ -45,7 +51,6 @@ public class TrackingGraphParameter extends Entity {
             Instant createdAt,
             Instant updatedAt,
             Instant deletedAt,
-            FlowType flowType,
             BigDecimal minTransactionAmount,
             Integer maxTransactions,
             String hopWindow,
@@ -56,7 +61,6 @@ public class TrackingGraphParameter extends Entity {
                 createdAt,
                 updatedAt,
                 deletedAt,
-                flowType,
                 minTransactionAmount,
                 maxTransactions,
                 hopWindow,
@@ -65,14 +69,12 @@ public class TrackingGraphParameter extends Entity {
     }
 
     public static TrackingGraphParameter getInstance(
-            FlowType flowType,
             BigDecimal minTransactionAmount,
             Integer maxTransactions,
             String hopWindow,
             Integer maxHops
     ) {
         return new TrackingGraphParameter(
-                flowType,
                 minTransactionAmount,
                 maxTransactions,
                 hopWindow,
@@ -85,16 +87,11 @@ public class TrackingGraphParameter extends Entity {
         this.notification = Notification.create();
         this.notification = (Notification) new TrackingGraphParameterValidator(this).validate();
         if (this.notification.hasError()){
-            flowType = null;
             minTransactionAmount = null;
             maxTransactions = null;
             hopWindow = null;
             maxHops = null;
         }
-    }
-
-    public FlowType getFlowType() {
-        return flowType;
     }
 
     public BigDecimal getMinTransactionAmount() {
