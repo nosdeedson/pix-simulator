@@ -8,11 +8,13 @@ import com.E3N.pix.domain.modules.trackingGraphParameter.TrackingGraphParameter;
 import com.E3N.pix.infrastructure.IntegrationTest;
 import com.E3N.pix.infrastructure.modules.fundsRecovery.FundsRecoveryJPAEntity;
 import com.E3N.pix.infrastructure.modules.fundsRecovery.FundsRecoveryRepositoryImpl;
+import com.E3N.pix.infrastructure.modules.fundsRecovery.trackingGraphParameter.TrackingGraphParameterImpl;
 import com.E3N.test.Owner.RandomKeysMock;
 import com.E3N.test.fundsRecovery.ValidE2E;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.util.Assert;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -40,9 +42,13 @@ public class FundsRecoveryRepositoryImplIT extends IntegrationTest {
     @Autowired
     private FundsRecoveryRepositoryImpl recoveryRepository;
 
+    @Autowired
+    TrackingGraphParameterImpl trackRepository;
+
     @Test
     void givenInjection_shouldInstantiateRepository(){
         Assertions.assertNotNull(recoveryRepository);
+        Assertions.assertNotNull(trackRepository);
     }
 
     @Test
@@ -54,7 +60,7 @@ public class FundsRecoveryRepositoryImplIT extends IntegrationTest {
     }
 
     @Test
-    void givenValidFundsRecovery_whenCalling_save_shouldDelete(){
+    void givenValidFundsRecovery_whenCalling_delete_shouldDelete(){
         var expectedId = fundsRecovery.getId();
         recoveryRepository.save(fundsRecovery);
         recoveryRepository.delete(expectedId);
@@ -64,7 +70,7 @@ public class FundsRecoveryRepositoryImplIT extends IntegrationTest {
     }
 
     @Test
-    void givenValidFundsRecovery_whenCalling_save_shouldFind(){
+    void givenValidFundsRecovery_whenCalling_findById_shouldFind(){
         var expectedId = fundsRecovery.getId();
         recoveryRepository.save(fundsRecovery);
         var found = recoveryRepository.findById(expectedId).orElseThrow();
@@ -73,7 +79,7 @@ public class FundsRecoveryRepositoryImplIT extends IntegrationTest {
     }
 
     @Test
-    void givenValidFundsRecovery_whenCalling_save_shouldFindAll(){
+    void givenValidFundsRecovery_whenCalling_findAll_shouldFindAll(){
         recoveryRepository.save(fundsRecovery);
         recoveryRepository.save(fundsRecovery);
         var all = recoveryRepository.findAll();
@@ -82,11 +88,30 @@ public class FundsRecoveryRepositoryImplIT extends IntegrationTest {
     }
 
     @Test
-    void givenValidFundsRecovery_whenCalling_save_shouldUpdate(){
+    void givenValidFundsRecovery_whenCalling_update_shouldUpdate(){
         recoveryRepository.save(fundsRecovery);
         fundsRecovery.updateStatus(FundsRecoveryStatus.AWAITING_ANALYSIS);
         var updated = recoveryRepository.findById(fundsRecovery.getId()).orElseThrow();
         Assertions.assertInstanceOf(FundsRecovery.class, updated);
         Assertions.assertEquals(FundsRecoveryStatus.AWAITING_ANALYSIS, updated.getStatus());
+    }
+
+    @Test
+    void givenFundsRecovery_whenCalling_save_shouldSaveItWithTrackingGraph(){
+        var tracking = trackRepository.save(trackingGraphParameter);
+        var funds = FundsRecovery.getInstance(
+                RandomKeysMock.randomEmails(),
+                RandomKeysMock.randomPhone(),
+                ValidE2E.getE2E(),
+                SituationType.ACCOUNT_TAKEOVER,
+                "anything",
+                tracking.getId().toString()
+        );
+        var saved = recoveryRepository.save(funds);
+        var recoveryFromBD = recoveryRepository.findById(saved.getId()).orElseThrow();
+        var tracked = trackRepository.findById(UUID.fromString(recoveryFromBD.getTrackingGraphParametersId())).orElseThrow();
+        Assertions.assertNotNull(recoveryFromBD);
+        Assertions.assertNotNull(tracked);
+        Assertions.assertEquals(tracking.getId().toString(), tracked.getId().toString());
     }
 }
