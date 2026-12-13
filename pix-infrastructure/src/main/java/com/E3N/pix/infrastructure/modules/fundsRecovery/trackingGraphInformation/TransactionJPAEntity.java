@@ -1,6 +1,7 @@
 package com.E3N.pix.infrastructure.modules.fundsRecovery.trackingGraphInformation;
 
 import com.E3N.pix.domain.modules.trackingGraphParameter.TrackingGraphParameter;
+import com.E3N.pix.domain.modules.trackingGraphParameter.Transaction;
 import com.E3N.pix.infrastructure.GenericEntity;
 
 import java.math.BigDecimal;
@@ -28,9 +29,10 @@ public class TransactionJPAEntity extends GenericEntity {
         this.settlementTime = settlementTime;
     }
 
-    public static TransactionJPAEntity fron(TrackingGraphParameter trackingGraphParameter){
+    public static TransactionJPAEntity fron(Transaction transaction){
         var entity = new TransactionJPAEntity();
-        entity.rootTransactionId = trackingGraphParameter.
+        entity.rootTransactionId = transaction.getId();
+        return entity;
     }
 
     public String getRootTransactionId() {
