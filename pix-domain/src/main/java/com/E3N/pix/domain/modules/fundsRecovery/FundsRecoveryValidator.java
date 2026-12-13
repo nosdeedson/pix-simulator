@@ -22,6 +22,9 @@ public class FundsRecoveryValidator extends Validator {
 
     @Override
     public ValidationHandler validate() {
+        if (FlowType.INTERACTIVE.equals(fundsRecovery.getFlowType())){
+            validationHandler().append(new Violation("When FlowType is present TrackingGraphParameters mus be null", "FlowType", "FundsRecovery.flowType"));
+        }
         if (!pattern.matcher(fundsRecovery.getRootTransactionId()).matches())
             validationHandler().append(new Violation("EndToEndId is not valid.", "rootTransactionId", "FundsRecovery.rootTransactionId"));
         if (!ValidateEmail.isValid(fundsRecovery.getEmail()))

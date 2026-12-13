@@ -18,11 +18,10 @@ public class FundsRecoveryMock {
             String phone,
             String e2e,
             SituationType situationType,
-            String reportDetails,
-            String trackingGraphParametersId
+            String reportDetails
     ) {
        return FundsRecovery.getInstance(
-               email, flowType, phone, e2e, situationType, reportDetails, trackingGraphParametersId
+               email, flowType, phone, e2e, situationType, reportDetails
        );
     }
 

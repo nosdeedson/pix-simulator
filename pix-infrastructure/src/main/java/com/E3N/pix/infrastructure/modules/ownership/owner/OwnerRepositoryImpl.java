@@ -74,10 +74,17 @@ public class OwnerRepositoryImpl implements OwnerRepositoryInterface {
         if (entryKeyJPAEntity.isEmpty()) {
             return Optional.empty();
         }
-        var jpa = entryKeyJPAEntity.get();
         var ownerJPA = EntryKeyJPAEntity.toOwner(entryKeyJPAEntity.get());
         var owner = OwnerJPAEntity.from(ownerJPA);
         return Optional.of(owner);
+    }
+
+    @Override
+    public Owner findByAccountsId(String accountId) {
+        var accountJPAEntityOptional = ownerRepository.findByAccounts_Id(accountId);
+        return accountJPAEntityOptional
+                .map(accountJPA -> OwnerJPAEntity.from(AccountJPAEntity.toOwner(accountJPA)))
+                .orElse(null);
     }
 
     @Override

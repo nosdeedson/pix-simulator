@@ -53,7 +53,6 @@ public class FundsRecoveryJPAEntity extends GenericEntity {
                 jpaEntity.getRootTransactionId(),
                 jpaEntity.getSituationType(),
                 jpaEntity.reportDetails,
-                jpaEntity.getTrackingGraphParametersId(),
                 jpaEntity.getStatus()
         );
     }
@@ -70,7 +69,6 @@ public class FundsRecoveryJPAEntity extends GenericEntity {
         fr.reportDetails = fundsRecovery.getReportDetails();
         fr.rootTransactionId = fundsRecovery.getRootTransactionId();
         fr.situationType = fundsRecovery.getSituationType();
-        fr.trackingGraphParametersId = fundsRecovery.getTrackingGraphParametersId();
         fr.setStatus(fundsRecovery.getStatus());
         return fr;
     }

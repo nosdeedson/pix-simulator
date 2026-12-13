@@ -2,10 +2,14 @@ package com.E3N.pix.domain.modules.trackingGraphParameter;
 
 import com.E3N.pix.domain.Entity;
 import com.E3N.pix.domain.modules.fundsRecovery.FlowType;
+import com.E3N.pix.domain.shared.TypePerson;
 import com.E3N.pix.domain.validation.Notification;
 
+import javax.print.DocFlavor;
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 public class TrackingGraphParameter extends Entity {
@@ -14,6 +18,10 @@ public class TrackingGraphParameter extends Entity {
     private Integer maxTransactions;
     private String hopWindow;
     private Integer maxHops;
+    private final String fundsRecoveryId;
+    private List<Person> persons;
+    private List<Account> accounts;
+    private List<Transaction> transactions;
     private Notification notification;
 
     private TrackingGraphParameter(
@@ -24,25 +32,29 @@ public class TrackingGraphParameter extends Entity {
             BigDecimal minTransactionAmount,
             Integer maxTransactions,
             String hopWindow,
-            Integer maxHops
+            Integer maxHops,
+            String fundsRecoveryId
     ) {
         super(id, createdAt, updatedAt, deletedAt);
         this.minTransactionAmount = minTransactionAmount;
         this.maxTransactions = maxTransactions;
         this.hopWindow = hopWindow;
         this.maxHops = maxHops;
+        this.fundsRecoveryId = fundsRecoveryId;
     }
 
     private TrackingGraphParameter(
             BigDecimal minTransactionAmount,
             Integer maxTransactions,
             String hopWindow,
-            Integer maxHops
+            Integer maxHops,
+            String fundsRecoveryId
     ) {
         this.minTransactionAmount = minTransactionAmount;
         this.maxTransactions = maxTransactions;
         this.hopWindow = hopWindow;
         this.maxHops = maxHops;
+        this.fundsRecoveryId = fundsRecoveryId;
         validate();
     }
 
@@ -54,7 +66,8 @@ public class TrackingGraphParameter extends Entity {
             BigDecimal minTransactionAmount,
             Integer maxTransactions,
             String hopWindow,
-            Integer maxHops
+            Integer maxHops,
+            String fundsRecoveryId
     ) {
         return new TrackingGraphParameter(
                 id,
@@ -64,7 +77,8 @@ public class TrackingGraphParameter extends Entity {
                 minTransactionAmount,
                 maxTransactions,
                 hopWindow,
-                maxHops
+                maxHops,
+                fundsRecoveryId
         );
     }
 
@@ -72,14 +86,36 @@ public class TrackingGraphParameter extends Entity {
             BigDecimal minTransactionAmount,
             Integer maxTransactions,
             String hopWindow,
-            Integer maxHops
+            Integer maxHops,
+            String fundsRecoveryId
     ) {
         return new TrackingGraphParameter(
                 minTransactionAmount,
                 maxTransactions,
                 hopWindow,
-                maxHops
+                maxHops, fundsRecoveryId
         );
+    }
+
+    public void addPerson(Person person){
+        if (persons == null){
+            persons = new ArrayList<>();
+        }
+        persons.add(person);
+    }
+
+    public void addAccount(Account account){
+        if (accounts == null){
+            accounts = new ArrayList<>();
+        }
+        accounts.add(account);
+    }
+
+    public void addTransaction(Transaction transaction){
+        if (transactions == null){
+            transactions = new ArrayList<>();
+        }
+        transactions.add(transaction);
     }
 
     @Override
@@ -108,6 +144,22 @@ public class TrackingGraphParameter extends Entity {
 
     public Integer getMaxHops() {
         return maxHops;
+    }
+
+    public String getFundsRecoveryId() {
+        return fundsRecoveryId;
+    }
+
+    public List<Person> getPersons() {
+        return persons;
+    }
+
+    public List<Account> getAccounts() {
+        return accounts;
+    }
+
+    public List<Transaction> getTransactions() {
+        return transactions;
     }
 
     public Notification getNotification() {

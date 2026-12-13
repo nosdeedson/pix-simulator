@@ -4,7 +4,6 @@
 - mvn clean generate-sources
 
 ### how to skip tests
-
 **-Dmaven.test.skip=true**
 
 ### to resume just the module in the command
@@ -18,3 +17,7 @@
 **mvn clean test -pl pix-application -am**
 
 **mvn clean install -DskipTests**
+
+### to see the dependencies of a module
+**mvn dependency:analyze**
+**mvn clean compile dependency:analyze**

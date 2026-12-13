@@ -318,4 +318,29 @@ public class OwnerRepositoryImplIT extends IntegrationTest {
         Assertions.assertTrue(owner1.isPresent());
     }
 
+    @Test
+    void givenExistentAccountId_whenCalling_findByAccountsId_shouldReturnOwner(){
+        var owner = getOwner(TypePerson.NATURAL_PERSON);
+        var key = EntryKey.getInstance(RandomKeysMock.randomEmails(), TypeKey.EMAIL, Reason.USER_REQUESTED, UUID.randomUUID().toString());
+        var acc = Account.getInstance(RandomAccountMock.randomBranch(), RandomAccountMock.randomAccountNumber(), owner.getAccounts().getFirst().getParticipant().getParticipant(), AccountType.CACC, RandomDateMock.getRandomStringDateWithoutTimeZone(), key);
+        var wantedAccount = acc.getId().toString();
+        owner.addNewAccountOrNewKey(acc);
+        repository.save(owner);
+        var creditor = repository.findByAccountsId(wantedAccount);
+        Assertions.assertInstanceOf(Owner.class, creditor);
+        Assertions.assertEquals(1, creditor.getAccounts().size());
+    }
+
+    @Test
+    void givenNoExistentAccountId_whenCalling_findByAccountsId_shouldReturnNull(){
+        var owner = getOwner(TypePerson.NATURAL_PERSON);
+        var key = EntryKey.getInstance(RandomKeysMock.randomEmails(), TypeKey.EMAIL, Reason.USER_REQUESTED, UUID.randomUUID().toString());
+        var acc = Account.getInstance(RandomAccountMock.randomBranch(), RandomAccountMock.randomAccountNumber(), owner.getAccounts().getFirst().getParticipant().getParticipant(), AccountType.CACC, RandomDateMock.getRandomStringDateWithoutTimeZone(), key);
+        var wantedAccount = UUID.randomUUID().toString();
+        owner.addNewAccountOrNewKey(acc);
+        repository.save(owner);
+        var creditor = repository.findByAccountsId(wantedAccount);
+        Assertions.assertNull(creditor);
+    }
+
 }

@@ -14,7 +14,6 @@ public class FundsRecovery extends Entity {
     private String rootTransactionId;
     private SituationType situationType;
     private String reportDetails;
-    private String trackingGraphParametersId;
     private FundsRecoveryStatus status;
     private Notification notification;
 
@@ -29,7 +28,6 @@ public class FundsRecovery extends Entity {
             String rootTransactionId,
             SituationType situationType,
             String reportDetails,
-            String trackingGraphParametersId,
             FundsRecoveryStatus status
     ) {
         super(id, createdAt, updatedAt, deletedAt);
@@ -39,7 +37,6 @@ public class FundsRecovery extends Entity {
         this.rootTransactionId = rootTransactionId;
         this.situationType = situationType;
         this.reportDetails = reportDetails;
-        this.trackingGraphParametersId = trackingGraphParametersId;
         this.status = status;
 
     }
@@ -50,8 +47,7 @@ public class FundsRecovery extends Entity {
             String phone,
             String rootTransactionId,
             SituationType situationType,
-            String reportDetails,
-            String trackingGraphParametersId
+            String reportDetails
     ) {
         this.email = email;
         this.flowType = flowType;
@@ -59,7 +55,6 @@ public class FundsRecovery extends Entity {
         this.rootTransactionId = rootTransactionId;
         this.situationType = situationType;
         this.reportDetails = reportDetails;
-        this.trackingGraphParametersId = trackingGraphParametersId;
         this.status = FundsRecoveryStatus.CREATED;
         validate();
     }
@@ -75,7 +70,6 @@ public class FundsRecovery extends Entity {
             String rootTransactionId,
             SituationType situationType,
             String reportDetails,
-            String trackingGraphParametersId,
             FundsRecoveryStatus status
     ) {
         return new FundsRecovery(
@@ -89,7 +83,6 @@ public class FundsRecovery extends Entity {
                 rootTransactionId,
                 situationType,
                 reportDetails,
-                trackingGraphParametersId,
                 status
         );
     }
@@ -100,8 +93,7 @@ public class FundsRecovery extends Entity {
             String phone,
             String rootTransactionId,
             SituationType situationType,
-            String reportDetails,
-            String trackingGraphParametersId
+            String reportDetails
     ) {
         return new FundsRecovery(
                 email,
@@ -109,8 +101,7 @@ public class FundsRecovery extends Entity {
                 phone,
                 rootTransactionId,
                 situationType,
-                reportDetails,
-                trackingGraphParametersId
+                reportDetails
         );
     }
 
@@ -128,7 +119,6 @@ public class FundsRecovery extends Entity {
             this.phone = null;
             this.reportDetails = null;
             this.rootTransactionId = null;
-            this.trackingGraphParametersId = null;
             this.situationType = null;
         }
     }
@@ -155,10 +145,6 @@ public class FundsRecovery extends Entity {
 
     public String getPhone() {
         return phone;
-    }
-
-    public String getTrackingGraphParametersId() {
-        return trackingGraphParametersId;
     }
 
     public Notification getNotification() {

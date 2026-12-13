@@ -10,6 +10,7 @@ import java.time.Instant;
 public abstract class GenericEntity {
 
     @Id
+    @Column(unique = true)
     private String id;
 
     @Column(nullable = false, name = "created_at")

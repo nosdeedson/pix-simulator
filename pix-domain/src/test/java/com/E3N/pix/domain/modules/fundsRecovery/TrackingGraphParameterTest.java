@@ -2,6 +2,8 @@ package com.E3N.pix.domain.modules.fundsRecovery;
 
 import com.E3N.pix.domain.UnitTest;
 import com.E3N.pix.domain.mocks.fundsRecovery.TrackingGraphParameterMock;
+import com.E3N.pix.domain.mocks.fundsRecovery.TrackingGraphTrackedInformationMock;
+import com.E3N.pix.domain.shared.TypePerson;
 import com.E3N.pix.domain.validation.Violation;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -9,6 +11,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import java.util.List;
+import java.util.UUID;
 
 public class TrackingGraphParameterTest extends UnitTest {
 
@@ -40,5 +43,28 @@ public class TrackingGraphParameterTest extends UnitTest {
         );
         Assertions.assertTrue(trackingGraph.getNotification().hasError());
         Assertions.assertTrue(expectedErrors.containsAll(trackingGraph.getNotification().getViolations().stream().map(Violation::reason).toList()));
+        Assertions.assertNull(trackingGraph.getPersons());
+        Assertions.assertNull(trackingGraph.getAccounts());
+        Assertions.assertNull(trackingGraph.getTransactions());
+    }
+
+    @Test
+    void givenValidTrackingGraphParameters_whenCalling_addPerson_shouldAdd(){
+        var trackingGraph = TrackingGraphParameterMock.getTrackingGraphParameterMock(
+                200,
+                5,
+                2,
+                "PT2H"
+        );
+        Assertions.assertFalse(trackingGraph.getNotification().hasError());
+        trackingGraph.addPerson(TrackingGraphTrackedInformationMock.getPerson(TypePerson.NATURAL_PERSON));
+        trackingGraph.addPerson(TrackingGraphTrackedInformationMock.getPerson(TypePerson.LEGAL_PERSON));
+        Assertions.assertFalse(trackingGraph.getPersons().isEmpty());
+
+        trackingGraph.addTransaction(TrackingGraphTrackedInformationMock.getTransaction(UUID.randomUUID().toString(), UUID.randomUUID().toString()));
+        Assertions.assertFalse(trackingGraph.getTransactions().isEmpty());
+
+        trackingGraph.addAccount(TrackingGraphTrackedInformationMock.getAccount());
+        Assertions.assertFalse(trackingGraph.getAccounts().isEmpty());
     }
 }

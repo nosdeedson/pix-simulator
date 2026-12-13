@@ -23,6 +23,11 @@
             <artifactId>pix-service</artifactId>
             <version>${project.version}</version>
         </dependency>
+        <dependency>
+            <groupId>com.E3N.pix</groupId>
+            <artifactId>pix-domain</artifactId>
+            <version>${project.version}</version>
+        </dependency>
     </dependencies>
 
 </project>

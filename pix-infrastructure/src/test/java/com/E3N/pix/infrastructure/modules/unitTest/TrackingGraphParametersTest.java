@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
+import java.util.UUID;
 
 public class TrackingGraphParametersTest extends UnitTest {
 
@@ -15,7 +16,8 @@ public class TrackingGraphParametersTest extends UnitTest {
             BigDecimal.valueOf(200),
             5,
             "PT2H",
-            2
+            2,
+            UUID.randomUUID().toString()
     );
 
     @Test

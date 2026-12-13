@@ -20,8 +20,7 @@ public class FundsRecoveryTest extends UnitTest {
             RandomKeysMock.randomPhone(),
             ValidE2E.getE2E(),
             SituationType.ACCOUNT_TAKEOVER,
-            "anything",
-            UUID.randomUUID().toString()
+            "anything"
     );
 
     @Test

@@ -1,10 +1,11 @@
 package com.E3N.pix.domain.mocks.fundsRecovery;
 
 
-import com.E3N.pix.domain.modules.fundsRecovery.FlowType;
 import com.E3N.pix.domain.modules.trackingGraphParameter.TrackingGraphParameter;
+import com.E3N.pix.domain.shared.TypePerson;
 
 import java.math.BigDecimal;
+import java.util.UUID;
 
 public class TrackingGraphParameterMock {
 
@@ -15,7 +16,8 @@ public class TrackingGraphParameterMock {
                 BigDecimal.valueOf(minTransactionAmount),
                 maxTransaction,
                 timeResolution,
-                maxDepth
+                maxDepth,
+                UUID.randomUUID().toString()
         );
     }
 }

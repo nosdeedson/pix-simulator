@@ -26,27 +26,15 @@ public class FundsRecoveryRepositoryImplIT extends IntegrationTest {
             RandomKeysMock.randomPhone(),
             ValidE2E.getE2E(),
             SituationType.ACCOUNT_TAKEOVER,
-            "anything",
-            UUID.randomUUID().toString()
-    );
-
-    TrackingGraphParameter trackingGraphParameter = TrackingGraphParameter.getInstance(
-            BigDecimal.valueOf(200),
-            5,
-            "PT2H",
-            2
+            "anything"
     );
 
     @Autowired
     private FundsRecoveryRepositoryImpl recoveryRepository;
 
-    @Autowired
-    TrackingGraphParameterImpl trackRepository;
-
     @Test
     void givenInjection_shouldInstantiateRepository(){
         Assertions.assertNotNull(recoveryRepository);
-        Assertions.assertNotNull(trackRepository);
     }
 
     @Test
@@ -89,29 +77,10 @@ public class FundsRecoveryRepositoryImplIT extends IntegrationTest {
     void givenValidFundsRecovery_whenCalling_update_shouldUpdate(){
         recoveryRepository.save(fundsRecovery);
         fundsRecovery.updateStatus(FundsRecoveryStatus.AWAITING_ANALYSIS);
+        recoveryRepository.save(fundsRecovery);
         var updated = recoveryRepository.findById(fundsRecovery.getId()).orElseThrow();
         Assertions.assertInstanceOf(FundsRecovery.class, updated);
         Assertions.assertEquals(FundsRecoveryStatus.AWAITING_ANALYSIS, updated.getStatus());
-    }
-
-    @Test
-    void givenFundsRecovery_whenCalling_save_shouldSaveItWithTrackingGraph(){
-        var tracking = trackRepository.save(trackingGraphParameter);
-        var funds = FundsRecovery.getInstance(
-                RandomKeysMock.randomEmails(),
-                FlowType.AUTOMATED,
-                RandomKeysMock.randomPhone(),
-                ValidE2E.getE2E(),
-                SituationType.ACCOUNT_TAKEOVER,
-                "anything",
-                tracking.getId().toString()
-        );
-        var saved = recoveryRepository.save(funds);
-        var recoveryFromBD = recoveryRepository.findById(saved.getId()).orElseThrow();
-        var tracked = trackRepository.findById(UUID.fromString(recoveryFromBD.getTrackingGraphParametersId())).orElseThrow();
-        Assertions.assertNotNull(recoveryFromBD);
-        Assertions.assertNotNull(tracked);
-        Assertions.assertEquals(tracking.getId().toString(), tracked.getId().toString());
     }
 
     @Test

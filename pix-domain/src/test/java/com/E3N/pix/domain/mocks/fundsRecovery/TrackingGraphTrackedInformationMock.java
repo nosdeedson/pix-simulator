@@ -1,0 +1,38 @@
+package com.E3N.pix.domain.mocks.fundsRecovery;
+
+import com.E3N.pix.domain.modules.trackingGraphParameter.Account;
+import com.E3N.pix.domain.modules.trackingGraphParameter.Person;
+import com.E3N.pix.domain.modules.trackingGraphParameter.Transaction;
+import com.E3N.pix.domain.shared.TypePerson;
+import com.E3N.test.Owner.RandomDateMock;
+import com.E3N.test.Owner.RandomParticipant;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.UUID;
+
+public final class TrackingGraphTrackedInformationMock {
+
+    public static Account getAccount(){
+        return Account.getInstance(
+                UUID.randomUUID().toString(),
+                UUID.randomUUID().toString(),
+                RandomParticipant.getParticipant(),
+                Instant.parse(RandomDateMock.getRandomStringDate())
+        );
+    }
+
+    public static Person getPerson(TypePerson typePerson){
+        return Person.getInstance(UUID.randomUUID().toString(), typePerson);
+    }
+
+    public static Transaction getTransaction(String debitorAccountId, String creditorAccountId){
+        return Transaction.getInstance(
+                UUID.randomUUID().toString(),
+                debitorAccountId,
+                creditorAccountId,
+                BigDecimal.TEN,
+                Instant.parse(RandomDateMock.getRandomStringDate())
+        );
+    }
+}

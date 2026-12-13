@@ -25,4 +25,6 @@ public interface OwnerRepositoryInterface extends CRUDRepositoryInterface<Owner>
     List<String> findByKeys(List<String> keys);
 
     Optional<Owner> findByAccountAndKey(final String accountId, final String key);
+
+    Owner findByAccountsId(final String accountId);
 }

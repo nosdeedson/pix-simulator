@@ -111,6 +111,13 @@ public class AccountJPAEntity extends GenericEntity {
         return accounts;
     }
 
+    public static OwnerJPAEntity toOwner(AccountJPAEntity accountJPA){
+        var owner = accountJPA.getOwner();
+        accountJPA.setOwner(null);
+        owner.setAccounts(List.of(accountJPA));
+        return owner;
+    }
+
     public String getBranch() {
         return branch;
     }

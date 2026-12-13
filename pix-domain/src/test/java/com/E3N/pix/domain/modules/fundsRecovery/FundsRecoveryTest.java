@@ -41,8 +41,7 @@ public class FundsRecoveryTest extends UnitTest {
                 phone,
                 e2e,
                 SituationType.ACCOUNT_TAKEOVER,
-                "anything",
-                UUID.randomUUID().toString()
+                "anything"
         );
         Assertions.assertTrue(fundsRecovery.getNotification().hasError());
         Assertions.assertTrue(expectedErrors.containsAll(
@@ -58,8 +57,7 @@ public class FundsRecoveryTest extends UnitTest {
                 RandomKeysMock.randomPhone(),
                 FundsRecoveryMock.getEndToEndId(),
                 SituationType.ACCOUNT_TAKEOVER,
-                "anything",
-                UUID.randomUUID().toString()
+                "anything"
         );
         Assertions.assertFalse(fundsRecovery.getNotification().hasError());
     }

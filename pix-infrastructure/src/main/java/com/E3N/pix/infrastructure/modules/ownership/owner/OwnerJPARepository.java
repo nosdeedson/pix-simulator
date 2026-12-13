@@ -1,6 +1,7 @@
 package com.E3N.pix.infrastructure.modules.ownership.owner;
 
 import com.E3N.pix.domain.modules.ownership.account.Account;
+import com.E3N.pix.domain.modules.ownership.owner.Owner;
 import com.E3N.pix.infrastructure.modules.ownership.account.AccountJPAEntity;
 import com.E3N.pix.infrastructure.modules.ownership.entryKey.EntryKeyJPAEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -58,4 +59,7 @@ public interface OwnerJPARepository extends JpaRepository<OwnerJPAEntity, String
     Optional<OwnerJPAEntity> findByAccountNumberAndParticipantAndBranchAndTaxIdNumber(
             @Param("accountNumber") String accountNumber, @Param("participant") String participant,
             @Param("branch") String branch, @Param("taxIdNumber") String taxIdNumber);
+
+    @Query("SELECT acc FROM Account acc JOIN FETCH acc.owner o WHERE acc.id = :id")
+    Optional<AccountJPAEntity> findByAccounts_Id(@Param("id") String id);
 }
