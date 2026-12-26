@@ -22,7 +22,7 @@ public class TrackingGraphParameterImpl implements TrackingGraphParameterReposit
     public TrackingGraphParameter save(TrackingGraphParameter entity) {
         var tgp = TrackingGraphParameterJPAEntity.from(entity);
         var saved = this.graphParameterJPARepository.save(tgp);
-        return TrackingGraphParameterJPAEntity.toDomain(saved);
+        return TrackingGraphParameterJPAEntity.from(saved);
     }
 
     @Override
@@ -33,19 +33,19 @@ public class TrackingGraphParameterImpl implements TrackingGraphParameterReposit
     @Override
     public Optional<TrackingGraphParameter> findById(UUID id) {
         var entity = this.graphParameterJPARepository.findById(id.toString());
-        return entity.map(TrackingGraphParameterJPAEntity::toDomain);
+        return entity.map(TrackingGraphParameterJPAEntity::from);
     }
 
     @Override
     public List<TrackingGraphParameter> findAll() {
         return this.graphParameterJPARepository.findAll().stream()
-                .map(TrackingGraphParameterJPAEntity::toDomain)
+                .map(TrackingGraphParameterJPAEntity::from)
                 .toList();
     }
 
     @Override
     public TrackingGraphParameter update(TrackingGraphParameter entity) {
         var tgp = TrackingGraphParameterJPAEntity.from(entity);
-        return TrackingGraphParameterJPAEntity.toDomain(this.graphParameterJPARepository.save(tgp));
+        return TrackingGraphParameterJPAEntity.from(this.graphParameterJPARepository.save(tgp));
     }
 }

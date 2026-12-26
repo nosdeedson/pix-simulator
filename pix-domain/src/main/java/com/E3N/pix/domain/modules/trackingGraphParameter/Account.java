@@ -1,14 +1,17 @@
 package com.E3N.pix.domain.modules.trackingGraphParameter;
 
+import com.E3N.pix.domain.Entity;
+
 import java.time.Instant;
 
-public class Account {
+public class Account extends Entity {
     private final String id;
     private final String ownerId;
     private final String participant;
     private final Instant openingDate;
 
     private Account(String id, String ownerId, String participant, Instant openingDate) {
+        super();
         this.id = id;
         this.ownerId = ownerId;
         this.participant = participant;
@@ -24,8 +27,9 @@ public class Account {
         return new Account(id, ownerId, participant, openingDate);
     }
 
-    public String getId() {
-        return id;
+    @Override
+    protected void validate() {
+        throw new RuntimeException("Not implemented");
     }
 
     public String getOwnerId() {

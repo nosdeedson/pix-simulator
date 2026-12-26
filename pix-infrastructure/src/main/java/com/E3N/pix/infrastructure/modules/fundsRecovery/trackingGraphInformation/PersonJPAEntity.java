@@ -25,7 +25,10 @@ public class PersonJPAEntity extends GenericEntity {
 
     public static PersonJPAEntity from(Person person){
         var entity = new PersonJPAEntity();
-        entity.id = person.getId();
+        entity.id = person.getId().toString();
+        entity.setCreatedAt(person.getCreatedAt());
+        entity.setUpdatedAt(person.getUpdatedAt());
+        entity.setDeletedAt(person.getDeletedAt());
         entity.typePerson = person.getTypePerson();
         return entity;
     }

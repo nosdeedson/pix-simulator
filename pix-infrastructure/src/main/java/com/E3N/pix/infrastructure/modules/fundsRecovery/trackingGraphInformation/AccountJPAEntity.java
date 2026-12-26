@@ -29,7 +29,11 @@ public class AccountJPAEntity extends GenericEntity {
 
     public static AccountJPAEntity from(Account account){
         var entity = new AccountJPAEntity();
-        entity.accountId = account.getId();
+        entity.setId(account.getId().toString());
+        entity.setCreatedAt(account.getCreatedAt());
+        entity.setUpdatedAt(account.getUpdatedAt());
+        entity.setDeletedAt(account.getDeletedAt());
+        entity.accountId = account.getId().toString();
         entity.ownerId = account.getOwnerId();
         entity.participant = account.getParticipant();
         entity.openingDate = account.getOpeningDate();

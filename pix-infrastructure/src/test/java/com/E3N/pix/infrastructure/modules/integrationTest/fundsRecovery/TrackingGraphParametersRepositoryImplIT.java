@@ -3,19 +3,26 @@ package com.E3N.pix.infrastructure.modules.integrationTest.fundsRecovery;
 import com.E3N.pix.domain.modules.fundsRecovery.FlowType;
 import com.E3N.pix.domain.modules.fundsRecovery.FundsRecovery;
 import com.E3N.pix.domain.modules.fundsRecovery.SituationType;
+import com.E3N.pix.domain.modules.trackingGraphParameter.Account;
+import com.E3N.pix.domain.modules.trackingGraphParameter.Person;
 import com.E3N.pix.domain.modules.trackingGraphParameter.TrackingGraphParameter;
+import com.E3N.pix.domain.modules.trackingGraphParameter.Transaction;
+import com.E3N.pix.domain.shared.TypePerson;
 import com.E3N.pix.infrastructure.IntegrationTest;
 import com.E3N.pix.infrastructure.modules.fundsRecovery.FundsRecoveryRepositoryImpl;
 import com.E3N.pix.infrastructure.modules.fundsRecovery.trackingGraphParameter.TrackingGraphParameterImpl;
 import com.E3N.test.Owner.RandomKeysMock;
+import com.E3N.test.Owner.RandomParticipant;
 import com.E3N.test.fundsRecovery.ValidE2E;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 public class TrackingGraphParametersRepositoryImplIT extends IntegrationTest {
 
@@ -38,6 +45,13 @@ public class TrackingGraphParametersRepositoryImplIT extends IntegrationTest {
                 fundsRecoveryId
         );
     }
+
+    Transaction t = Transaction.getInstance(UUID.randomUUID().toString(), UUID.randomUUID().toString(), UUID.randomUUID().toString(), BigDecimal.TEN, Instant.now());
+
+    Person p = Person.getInstance(UUID.randomUUID().toString(), TypePerson.NATURAL_PERSON);
+
+    Account acc = Account.getInstance(UUID.randomUUID().toString(), UUID.randomUUID().toString(), RandomParticipant.getParticipant(), Instant.now());
+
 
     @Autowired
     private TrackingGraphParameterImpl repository;
@@ -84,5 +98,22 @@ public class TrackingGraphParametersRepositoryImplIT extends IntegrationTest {
         Assertions.assertFalse(all.isEmpty());
         Assertions.assertInstanceOf(TrackingGraphParameter.class, all.getFirst());
         Assertions.assertInstanceOf(TrackingGraphParameter.class, all.getLast());
+    }
+
+    @Test
+    void givenValidTrackingGraph_whenCallingSaveWithInfo_shouldSaveAccountsPersonsTransactions(){
+        recoveryRepository.save(fundsRecovery);
+        var trackingGraphParameter = getTrackingGraph(fundsRecovery.getId().toString());
+        trackingGraphParameter.addAccount(acc);
+        trackingGraphParameter.addPerson(p);
+        trackingGraphParameter.addTransaction(t);
+        recoveryRepository.save(fundsRecovery);
+        repository.save(trackingGraphParameter);
+        var saved = repository.findById(trackingGraphParameter.getId());
+        Assertions.assertInstanceOf(Optional.class, saved);
+        Assertions.assertFalse(saved.isEmpty());
+        Assertions.assertNotNull(trackingGraphParameter.getTransactions());
+        Assertions.assertNotNull(trackingGraphParameter.getAccounts());
+        Assertions.assertNotNull(trackingGraphParameter.getPersons());
     }
 }

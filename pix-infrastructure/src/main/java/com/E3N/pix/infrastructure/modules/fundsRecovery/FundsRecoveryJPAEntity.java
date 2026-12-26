@@ -31,7 +31,7 @@ public class FundsRecoveryJPAEntity extends GenericEntity {
     @Column(name = "report_details", nullable = false)
     private String reportDetails;
 
-    @Column(name = "trancking_graph_paramenters_id")
+    @Column(name = "trancking_graph_parameters_id")
     private String trackingGraphParametersId;
 
     @Column(name = "status")

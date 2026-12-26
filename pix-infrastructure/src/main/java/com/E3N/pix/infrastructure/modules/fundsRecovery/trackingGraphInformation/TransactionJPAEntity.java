@@ -3,10 +3,14 @@ package com.E3N.pix.infrastructure.modules.fundsRecovery.trackingGraphInformatio
 import com.E3N.pix.domain.modules.trackingGraphParameter.TrackingGraphParameter;
 import com.E3N.pix.domain.modules.trackingGraphParameter.Transaction;
 import com.E3N.pix.infrastructure.GenericEntity;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 
 import java.math.BigDecimal;
 import java.time.Instant;
 
+@Entity(name = "Transaction")
+@Table(name = "transaction")
 public class TransactionJPAEntity extends GenericEntity {
 
     private String rootTransactionId; // e2e
@@ -29,10 +33,29 @@ public class TransactionJPAEntity extends GenericEntity {
         this.settlementTime = settlementTime;
     }
 
-    public static TransactionJPAEntity fron(Transaction transaction){
+    public static TransactionJPAEntity from(Transaction transaction){
         var entity = new TransactionJPAEntity();
-        entity.rootTransactionId = transaction.getId();
+        entity.setId(transaction.getId().toString());
+        entity.setCreatedAt(transaction.getCreatedAt());
+        entity.setUpdatedAt(transaction.getUpdatedAt());
+        entity.setDeletedAt(transaction.getDeletedAt());
+        entity.rootTransactionId = transaction.getE2e();
+        entity.amount = transaction.getAmount();
+        entity.creditorAccountId = transaction.getCreditorAccountId();
+        entity.debitorAccountId = transaction.getDebitorAccountId();
+        entity.refundableAmount = transaction.getRefundableAmount();
+        entity.settlementTime = transaction.getSettlementTime();
         return entity;
+    }
+
+    public static Transaction from(TransactionJPAEntity jpaEntity){
+        return Transaction.getInstance(
+                jpaEntity.getId(),
+                jpaEntity.getDebitorAccountId(),
+                jpaEntity.getCreditorAccountId(),
+                jpaEntity.getAmount(),
+                jpaEntity.settlementTime
+        );
     }
 
     public String getRootTransactionId() {

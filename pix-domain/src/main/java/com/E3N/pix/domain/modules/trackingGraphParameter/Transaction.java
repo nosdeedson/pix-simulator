@@ -1,10 +1,12 @@
 package com.E3N.pix.domain.modules.trackingGraphParameter;
 
+import com.E3N.pix.domain.Entity;
+
 import java.math.BigDecimal;
 import java.time.Instant;
 
-public class Transaction {
-    private final String id;
+public class Transaction extends Entity {
+    private final String e2e; // endToEndId
     private final String debitorAccountId;
     private final String creditorAccountId;
     private final BigDecimal amount;
@@ -12,13 +14,14 @@ public class Transaction {
     private final Instant settlementTime;
 
     private Transaction(
-            String id,
+            String e2e,
             String debitorAccountId,
             String creditorAccountId,
             BigDecimal amount,
             Instant settlementTime
     ) {
-        this.id = id;
+        super();
+        this.e2e = e2e;
         this.debitorAccountId = debitorAccountId;
         this.creditorAccountId = creditorAccountId;
         this.amount = amount;
@@ -39,8 +42,9 @@ public class Transaction {
         this.refundableAmount = refundableAmount;
     }
 
-    public String getId() {
-        return id;
+    @Override
+    protected void validate() {
+        throw new RuntimeException("Not implemented.");
     }
 
     public String getDebitorAccountId() {
@@ -61,5 +65,9 @@ public class Transaction {
 
     public Instant getSettlementTime() {
         return settlementTime;
+    }
+
+    public String getE2e() {
+        return e2e;
     }
 }

@@ -67,4 +67,39 @@ public class TrackingGraphParameterTest extends UnitTest {
         trackingGraph.addAccount(TrackingGraphTrackedInformationMock.getAccount());
         Assertions.assertFalse(trackingGraph.getAccounts().isEmpty());
     }
+
+    @Test
+    void givenValidTrackingGraphParameters_whenCalling_addAccounts_shouldAdd(){
+        var trackingGraph = TrackingGraphParameterMock.getTrackingGraphParameterMock(
+                200,
+                5,
+                2,
+                "PT2H"
+        );
+        Assertions.assertFalse(trackingGraph.getNotification().hasError());
+        Assertions.assertNull((trackingGraph.getPersons()));
+
+        Assertions.assertNull(trackingGraph.getTransactions());
+
+        trackingGraph.addAccount(TrackingGraphTrackedInformationMock.getAccount());
+        Assertions.assertFalse(trackingGraph.getAccounts().isEmpty());
+    }
+
+
+
+    @Test
+    void givenValidTrackingGraphParameters_whenCalling_addTransaction_shouldAdd(){
+        var trackingGraph = TrackingGraphParameterMock.getTrackingGraphParameterMock(
+                200,
+                5,
+                2,
+                "PT2H"
+        );
+        Assertions.assertFalse(trackingGraph.getNotification().hasError());
+        Assertions.assertNull(trackingGraph.getPersons());
+        Assertions.assertNull((trackingGraph.getAccounts()));
+
+        trackingGraph.addTransaction(TrackingGraphTrackedInformationMock.getTransaction(UUID.randomUUID().toString(), UUID.randomUUID().toString()));
+        Assertions.assertFalse(trackingGraph.getTransactions().isEmpty());
+    }
 }

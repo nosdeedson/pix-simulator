@@ -4,9 +4,11 @@ import com.E3N.pix.domain.modules.trackingGraphParameter.TrackingGraphParameter;
 import com.E3N.pix.infrastructure.GenericEntity;
 import com.E3N.pix.infrastructure.modules.fundsRecovery.trackingGraphInformation.AccountJPAEntity;
 import com.E3N.pix.infrastructure.modules.fundsRecovery.trackingGraphInformation.PersonJPAEntity;
+import com.E3N.pix.infrastructure.modules.fundsRecovery.trackingGraphInformation.TransactionJPAEntity;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -29,18 +31,22 @@ public class TrackingGraphParameterJPAEntity extends GenericEntity {
     @Column(name = "funds_recovery_id", nullable = false, unique = true)
     private String fundsRecoveryId;
 
-    @OneToMany()
+    @OneToMany(cascade = CascadeType.ALL)
     @JoinColumn(name = "tracking_graph_id")
     private List<PersonJPAEntity> persons;
 
-    @OneToMany()
+    @OneToMany(cascade = CascadeType.ALL)
     @JoinColumn(name = "tracking_graph_id")
     private List<AccountJPAEntity> accounts;
+
+    @OneToMany(cascade = CascadeType.ALL)
+    @JoinColumn(name = "tracking_graph_id")
+    private List<TransactionJPAEntity> transactions;
 
     public TrackingGraphParameterJPAEntity() {
     }
 
-    public static TrackingGraphParameterJPAEntity from(TrackingGraphParameter tracking){
+    public static TrackingGraphParameterJPAEntity from(TrackingGraphParameter tracking) {
         var tgp = new TrackingGraphParameterJPAEntity();
         tgp.setId(tracking.getId().toString());
         tgp.setCreatedAt(tracking.getCreatedAt());
@@ -51,11 +57,26 @@ public class TrackingGraphParameterJPAEntity extends GenericEntity {
         tgp.minTransactionAmount = tracking.getMinTransactionAmount();
         tgp.hopWindow = tracking.getHopWindow();
         tgp.fundsRecoveryId = tracking.getFundsRecoveryId();
+        if (tracking.getAccounts() != null){
+            if (tgp.getAccounts() == null) tgp.accounts = new ArrayList<>();
+            var accountJPAEntities  = tracking.getAccounts().stream().map(AccountJPAEntity::from).toList();
+            tgp.setAccounts(accountJPAEntities);
+        }
+        if (tracking.getPersons() != null){
+            if (tgp.getPersons() == null) tgp.persons = new ArrayList<>();
+            var persons = tracking.getPersons().stream().map(PersonJPAEntity::from).toList();
+            tgp.setPersons(persons);
+        }
+        if (tracking.getTransactions() != null){
+            if (tgp.getTransactions() == null) tgp.transactions = new ArrayList<>();
+            var transactions = tracking.getTransactions().stream().map(TransactionJPAEntity::from).toList();
+            tgp.setTransactions(transactions);
+        }
         return tgp;
     }
 
-    public static TrackingGraphParameter toDomain(TrackingGraphParameterJPAEntity jpaEntity){
-        return TrackingGraphParameter.getInstance(
+    public static TrackingGraphParameter from(TrackingGraphParameterJPAEntity jpaEntity) {
+        var graph = TrackingGraphParameter.getInstance(
                 UUID.fromString(jpaEntity.getId()),
                 jpaEntity.getCreatedAt(),
                 jpaEntity.getUpdatedAt(),
@@ -66,6 +87,16 @@ public class TrackingGraphParameterJPAEntity extends GenericEntity {
                 jpaEntity.getMaxHops(),
                 jpaEntity.getFundsRecoveryId()
         );
+        if (jpaEntity.getAccounts() != null) {
+            jpaEntity.getAccounts().forEach(it -> graph.addAccount(AccountJPAEntity.from(it)));
+        }
+        if (jpaEntity.getPersons() != null) {
+            jpaEntity.getPersons().forEach(it -> graph.addPerson(PersonJPAEntity.from(it)));
+        }
+        if (jpaEntity.getTransactions() != null) {
+            jpaEntity.getTransactions().forEach(it -> graph.addTransaction(TransactionJPAEntity.from(it)));
+        }
+        return graph;
     }
 
     public BigDecimal getMinTransactionAmount() {
@@ -102,5 +133,33 @@ public class TrackingGraphParameterJPAEntity extends GenericEntity {
 
     public String getFundsRecoveryId() {
         return fundsRecoveryId;
+    }
+
+    public void setFundsRecoveryId(String fundsRecoveryId) {
+        this.fundsRecoveryId = fundsRecoveryId;
+    }
+
+    public List<PersonJPAEntity> getPersons() {
+        return persons;
+    }
+
+    public void setPersons(List<PersonJPAEntity> persons) {
+        this.persons = persons;
+    }
+
+    public List<AccountJPAEntity> getAccounts() {
+        return accounts;
+    }
+
+    public void setAccounts(List<AccountJPAEntity> accounts) {
+        this.accounts = accounts;
+    }
+
+    public List<TransactionJPAEntity> getTransactions() {
+        return transactions;
+    }
+
+    public void setTransactions(List<TransactionJPAEntity> transactions) {
+        this.transactions = transactions;
     }
 }

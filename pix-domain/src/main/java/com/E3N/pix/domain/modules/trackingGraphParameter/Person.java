@@ -1,12 +1,14 @@
 package com.E3N.pix.domain.modules.trackingGraphParameter;
 
+import com.E3N.pix.domain.Entity;
 import com.E3N.pix.domain.shared.TypePerson;
 
-public class Person {
+public class Person extends Entity {
     String id;
     TypePerson typePerson;
 
     private Person(String id, TypePerson typePerson) {
+        super();
         this.id = id;
         this.typePerson = typePerson;
     }
@@ -15,8 +17,9 @@ public class Person {
         return new Person(id, typePerson);
     }
 
-    public String getId() {
-        return id;
+    @Override
+    protected void validate() {
+        throw new RuntimeException("Not implemented.");
     }
 
     public TypePerson getTypePerson() {
