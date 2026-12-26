@@ -1,17 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="Encoding">
-    <file url="file://$PROJECT_DIR$/pix-application/src/main/java" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/pix-application/src/main/resources" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/pix-domain/src/main/java" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/pix-domain/src/main/resources" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/pix-infrastructure/src/main/java" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/pix-infrastructure/src/main/resources" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/pix-service/src/main/java" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/pix-service/src/main/resources" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/pix-soap-api/src/main/java" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/pix-soap-api/src/main/resources" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/pix-soap-api/target/generated-sources/jaxb" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/dict-application/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/dict-application/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/dict-domain/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/dict-domain/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/dict-infrastructure/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/dict-infrastructure/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/dict-service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/dict-service/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/dict-soap-api/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/dict-soap-api/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/shared/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/shared/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
