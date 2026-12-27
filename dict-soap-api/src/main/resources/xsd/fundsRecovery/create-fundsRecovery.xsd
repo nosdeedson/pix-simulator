@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://pix.com/soap/contract"
+           targetNamespace="http://pix.com/soap/contract"
+           elementFormDefault="qualified">
+
+    <xs:include schemaLocation="../generics/commonsType.xsd"/>
+
+    <xs:element name="CreateFundsRecoveryRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Signature" type="xs:string"/>
+                <xs:element name="Participant" type="xs:string"/>
+                <xs:element name="FundsRecovery" type="tns:FundsRecoveryType"/>
+                <xs:element name="TrackingGraphParameters" type="tns:ParametersType" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="FundsRecoveryType">
+        <xs:sequence>
+            <xs:element name="RootTransactionId" type="xs:string"/>
+            <xs:element name="SituationType" type="tns:SituationType"/>
+            <xs:element name="ReportDetails" type="xs:string"/>
+            <xs:element name="ContactInformation" type="tns:ContactInformationType"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    
+
+    <xs:complexType name="ParametersType">
+        <xs:sequence>
+            <xs:element name="MinTransactionAmount" type="xs:decimal"/>
+            <xs:element name="MaxTransaction" type="xs:integer"/>
+            <xs:element name="HopWindow" type="xs:string"/>
+            <xs:element name="MaxHops" type="xs:int"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="ContactInformationType">
+        <xs:sequence>
+            <xs:element name="Email" type="xs:string"/>
+            <xs:element name="Phone" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="TransactionType">
+        <xs:sequence>
+            <xs:element name="Id" type="xs:string"/>
+            <xs:element name="DebtorAccountId" type="xs:string"/>
+            <xs:element name="CreditorAccountId" type="xs:string"/>
+            <xs:element name="Amount" type="xs:decimal"/>
+            <xs:element name="RefundableAmount" type="xs:decimal"/>
+            <xs:element name="SettlementTime" type="xs:dateTime"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="AccountType">
+        <xs:sequence>
+            <xs:element name="Id" type="xs:string"/>
+            <xs:element name="OwnerId" type="xs:string"/>
+            <xs:element name="Participant" type="xs:string"/>
+            <xs:element name="OpeningDate" type="xs:dateTime"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="PersonType">
+        <xs:sequence>
+            <xs:element name="Id" type="xs:string"/>
+            <xs:element name="Type" type="tns:OwnerTypeEnum"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:simpleType name="SituationType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="SCAM"/>
+            <xs:enumeration value="ACCOUNT_TAKEOVER"/>
+            <xs:enumeration value="COERCION"/>
+            <xs:enumeration value="FRAUDULENT_ACCESS"/>
+            <xs:enumeration value="OTHER"/>
+            <xs:enumeration value="UNKNOW"/>
+        </xs:restriction>
+    </xs:simpleType>
+</xs:schema>
