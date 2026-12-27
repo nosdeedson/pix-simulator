@@ -1,4 +1,4 @@
-package com.E3N.dict.soap.excptionHandler;
+package com.E3N.dict.soap.exceptionHandler;
 
 import com.E3N.dict.domain.validation.Notification;
 

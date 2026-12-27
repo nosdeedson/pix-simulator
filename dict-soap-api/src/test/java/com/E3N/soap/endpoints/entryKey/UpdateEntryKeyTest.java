@@ -8,7 +8,7 @@ import com.E3N.dict.infrastructure.modules.ownership.owner.OwnerRepositoryImpl;
 import com.E3N.dict.soap.contract.ReasonType;
 import com.E3N.dict.soap.contract.UpdateEntryKeyResponse;
 import com.E3N.dict.soap.endpoints.EntryKey;
-import com.E3N.dict.soap.excptionHandler.SoapFaultException;
+import com.E3N.dict.soap.exceptionHandler.SoapFaultException;
 import com.E3N.soap.UnitTest;
 import com.E3N.soap.mocks.entryKey.EntryKeyRequestMock;
 import com.E3N.soap.mocks.entryKey.OwnerMock;

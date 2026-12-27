@@ -7,7 +7,7 @@ import com.E3N.dict.infrastructure.modules.ownership.owner.OwnerRepositoryImpl;
 import com.E3N.dict.soap.contract.AcknowledgeClaimRequest;
 import com.E3N.dict.soap.contract.AcknowledgeClaimResponse;
 import com.E3N.dict.soap.endpoints.Claim;
-import com.E3N.dict.soap.excptionHandler.SoapFaultException;
+import com.E3N.dict.soap.exceptionHandler.SoapFaultException;
 import com.E3N.soap.mocks.claim.ClaimsEndpointMock;
 import com.E3N.soap.mocks.entryKey.OwnerMock;
 import com.E3N.test.Owner.RandomParticipant;

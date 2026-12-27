@@ -2,7 +2,6 @@ package com.E3N.soap.endpoints.claim;
 
 import com.E3N.dict.domain.modules.claim.TypeClaim;
 import com.E3N.dict.domain.modules.ownership.entryKey.Reason;
-import com.E3N.dict.domain.modules.ownership.owner.Owner;
 import com.E3N.dict.domain.shared.TypeKey;
 import com.E3N.dict.domain.shared.TypePerson;
 import com.E3N.dict.infrastructure.modules.claim.ClaimRepositoryImpl;
@@ -11,7 +10,7 @@ import com.E3N.dict.soap.contract.CreateClaimResponse;
 import com.E3N.dict.soap.contract.KeyType;
 import com.E3N.dict.soap.contract.TypeClaims;
 import com.E3N.dict.soap.endpoints.Claim;
-import com.E3N.dict.soap.excptionHandler.SoapFaultException;
+import com.E3N.dict.soap.exceptionHandler.SoapFaultException;
 import com.E3N.soap.UnitTest;
 import com.E3N.soap.mocks.claim.ClaimRequestMock;
 import com.E3N.soap.mocks.claim.ClaimSoapMock;

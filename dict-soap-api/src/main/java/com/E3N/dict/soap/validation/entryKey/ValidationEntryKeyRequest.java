@@ -1,7 +1,7 @@
 package com.E3N.dict.soap.validation.entryKey;
 
 import com.E3N.dict.domain.validation.Notification;
-import com.E3N.dict.soap.excptionHandler.SoapFaultException;
+import com.E3N.dict.soap.exceptionHandler.SoapFaultException;
 
 public abstract class ValidationEntryKeyRequest {
 

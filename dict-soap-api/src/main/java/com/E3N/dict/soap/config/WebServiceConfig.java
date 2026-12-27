@@ -1,6 +1,6 @@
 package com.E3N.dict.soap.config;
 
-import com.E3N.dict.soap.excptionHandler.ProblemSoapFaultResolver;
+import com.E3N.dict.soap.exceptionHandler.ProblemSoapFaultResolver;
 import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;

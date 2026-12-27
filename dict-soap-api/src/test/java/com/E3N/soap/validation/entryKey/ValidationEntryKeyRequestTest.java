@@ -1,6 +1,6 @@
 package com.E3N.soap.validation.entryKey;
 
-import com.E3N.dict.soap.excptionHandler.SoapFaultException;
+import com.E3N.dict.soap.exceptionHandler.SoapFaultException;
 import com.E3N.dict.soap.validation.entryKey.ValidationEntryKeyRequest;
 import com.E3N.soap.UnitTest;
 import com.E3N.test.Owner.RandomCpfMock;

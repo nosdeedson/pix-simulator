@@ -3,7 +3,7 @@ package com.E3N.soap.endpoints.entryKey;
 import com.E3N.dict.infrastructure.modules.ownership.owner.OwnerRepositoryImpl;
 import com.E3N.dict.soap.contract.CreateEntryKeyResponse;
 import com.E3N.dict.soap.endpoints.EntryKey;
-import com.E3N.dict.soap.excptionHandler.SoapFaultException;
+import com.E3N.dict.soap.exceptionHandler.SoapFaultException;
 import com.E3N.dict.soap.mapper.entryKey.CreateEntryKeyRequestToDtoMapper;
 import com.E3N.soap.UnitTest;
 import com.E3N.soap.mocks.entryKey.EntryKeyRequestMock;
