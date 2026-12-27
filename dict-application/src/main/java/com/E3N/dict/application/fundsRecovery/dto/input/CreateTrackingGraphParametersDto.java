@@ -1,4 +1,4 @@
-package com.E3N.dict.application.fundsRecovery.dto;
+package com.E3N.dict.application.fundsRecovery.dto.input;
 
 import com.E3N.dict.service.fundsRecovery.TrackingGraphParametersDto;
 

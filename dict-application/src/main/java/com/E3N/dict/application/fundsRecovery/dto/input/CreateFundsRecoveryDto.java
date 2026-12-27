@@ -1,10 +1,8 @@
-package com.E3N.dict.application.fundsRecovery.dto;
+package com.E3N.dict.application.fundsRecovery.dto.input;
 
 import com.E3N.dict.domain.modules.fundsRecovery.SituationType;
 import com.E3N.dict.domain.modules.fundsRecovery.FlowType;
-import com.E3N.dict.service.fundsRecovery.ContactInformationDto;
 import com.E3N.dict.service.fundsRecovery.FundsRecoveryDto;
-import com.E3N.dict.service.fundsRecovery.TrackingGraphParametersDto;
 
 public record CreateFundsRecoveryDto(
         String participant,
@@ -12,6 +10,7 @@ public record CreateFundsRecoveryDto(
         String rootTransactionId,
         SituationType situationType,
         String reportDetails,
+        String hopWindow,
         CreateContactInformationDto contactInformationDto,
         CreateTrackingGraphParametersDto trackingGraph
 ) {

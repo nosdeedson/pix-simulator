@@ -1,5 +1,7 @@
 package com.E3N.dict.application.fundsRecovery.dto.outPut;
 
+import com.E3N.dict.domain.modules.trackingGraphParameter.TrackingGraphParameter;
+
 import java.util.List;
 
 public record TrackingGraphOutputDto(
@@ -11,4 +13,17 @@ public record TrackingGraphOutputDto(
         List<Account> accounts,
         List<Transaction> transactions
 ) {
+
+    public static TrackingGraphOutputDto getTrackingGraphOutputDto(TrackingGraphParameter tgp){
+        if (tgp == null) return null;
+        return new TrackingGraphOutputDto(
+                tgp.getMinTransactionAmount().intValue(),
+                tgp.getMaxTransactions(),
+                tgp.getHopWindow(),
+                tgp.getMaxHops(),
+                tgp.getPersons().stream().map(it -> new Person(it.getId().toString(), it.getTypePerson())).toList(),
+                Account.getAccount(tgp.getAccounts()),
+                Transaction.getTransaction(tgp.getTransactions())
+        );
+    }
 }

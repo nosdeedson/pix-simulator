@@ -16,6 +16,7 @@ public class FundsRecovery extends Entity {
     private String reportDetails;
     private FundsRecoveryStatus status;
     private Notification notification;
+    private String reporterParticipant;
 
     private FundsRecovery(
             UUID id,
@@ -28,7 +29,8 @@ public class FundsRecovery extends Entity {
             String rootTransactionId,
             SituationType situationType,
             String reportDetails,
-            FundsRecoveryStatus status
+            FundsRecoveryStatus status,
+            String reporterParticipant
     ) {
         super(id, createdAt, updatedAt, deletedAt);
         this.email = email;
@@ -38,7 +40,7 @@ public class FundsRecovery extends Entity {
         this.situationType = situationType;
         this.reportDetails = reportDetails;
         this.status = status;
-
+        this.reporterParticipant = reporterParticipant;
     }
 
     private FundsRecovery(
@@ -47,7 +49,8 @@ public class FundsRecovery extends Entity {
             String phone,
             String rootTransactionId,
             SituationType situationType,
-            String reportDetails
+            String reportDetails,
+            String reporterParticipant
     ) {
         this.email = email;
         this.flowType = flowType;
@@ -56,6 +59,7 @@ public class FundsRecovery extends Entity {
         this.situationType = situationType;
         this.reportDetails = reportDetails;
         this.status = FundsRecoveryStatus.CREATED;
+        this.reporterParticipant = reporterParticipant;
         validate();
     }
 
@@ -70,7 +74,8 @@ public class FundsRecovery extends Entity {
             String rootTransactionId,
             SituationType situationType,
             String reportDetails,
-            FundsRecoveryStatus status
+            FundsRecoveryStatus status,
+            String reporterParticipant
     ) {
         return new FundsRecovery(
                 UUID.fromString(id),
@@ -83,7 +88,8 @@ public class FundsRecovery extends Entity {
                 rootTransactionId,
                 situationType,
                 reportDetails,
-                status
+                status,
+                reporterParticipant
         );
     }
 
@@ -93,7 +99,8 @@ public class FundsRecovery extends Entity {
             String phone,
             String rootTransactionId,
             SituationType situationType,
-            String reportDetails
+            String reportDetails,
+            String reporterParticipant
     ) {
         return new FundsRecovery(
                 email,
@@ -101,7 +108,8 @@ public class FundsRecovery extends Entity {
                 phone,
                 rootTransactionId,
                 situationType,
-                reportDetails
+                reportDetails,
+                reporterParticipant
         );
     }
 
@@ -153,5 +161,9 @@ public class FundsRecovery extends Entity {
 
     public FundsRecoveryStatus getStatus() {
         return status;
+    }
+
+    public String getReporterParticipant() {
+        return reporterParticipant;
     }
 }
