@@ -1,21 +1,18 @@
 package com.E3N.dict.infrastructure.modules.unitTest;
 
-import com.E3N.dict.domain.modules.fundsRecovery.FlowType;
-import com.E3N.dict.domain.modules.trackingGraphParameter.Account;
+import com.E3N.dict.domain.modules.trackingGraphParameter.FundsRecoveryAccount;
 import com.E3N.dict.domain.modules.trackingGraphParameter.Person;
 import com.E3N.dict.domain.modules.trackingGraphParameter.TrackingGraphParameter;
 import com.E3N.dict.domain.modules.trackingGraphParameter.Transaction;
 import com.E3N.dict.domain.shared.TypePerson;
 import com.E3N.dict.infrastructure.UnitTest;
 import com.E3N.dict.infrastructure.modules.fundsRecovery.trackingGraphParameter.TrackingGraphParameterJPAEntity;
-import com.E3N.test.Owner.RandomDateMock;
 import com.E3N.test.Owner.RandomParticipant;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 import java.time.Instant;
-import java.util.List;
 import java.util.UUID;
 
 public class TrackingGraphParametersTest extends UnitTest {
@@ -32,16 +29,16 @@ public class TrackingGraphParametersTest extends UnitTest {
 
     Person p = Person.getInstance(UUID.randomUUID().toString(), TypePerson.NATURAL_PERSON);
 
-    Account acc = Account.getInstance(UUID.randomUUID().toString(), UUID.randomUUID().toString(), RandomParticipant.getParticipant(), Instant.now());
+    FundsRecoveryAccount acc = FundsRecoveryAccount.getInstance(UUID.randomUUID().toString(), UUID.randomUUID().toString(), RandomParticipant.getParticipant(), Instant.now());
 
     @Test
-    void givenValid_trackingGraph_whenCalling_from_shouldReturn_JPAEntity(){
+    void givenValid_trackingGraph_whenCalling_from_shouldReturn_JPAEntity() {
         var jpa = TrackingGraphParameterJPAEntity.from(trackingGraphParameter);
         Assertions.assertInstanceOf(TrackingGraphParameterJPAEntity.class, jpa);
     }
 
     @Test
-    void givenValid_trackingGraph_whenCalling_from_shouldReturn_JPAEntityWithInfo(){
+    void givenValid_trackingGraph_whenCalling_from_shouldReturn_JPAEntityWithInfo() {
         trackingGraphParameter.addTransaction(t);
         trackingGraphParameter.addPerson(p);
         trackingGraphParameter.addAccount(acc);
@@ -53,7 +50,7 @@ public class TrackingGraphParametersTest extends UnitTest {
     }
 
     @Test
-    void givenValid_trackingGraph_whenCalling_from_shouldReturn_DomainWithInfo(){
+    void givenValid_trackingGraph_whenCalling_from_shouldReturn_DomainWithInfo() {
         trackingGraphParameter.addTransaction(t);
         trackingGraphParameter.addPerson(p);
         trackingGraphParameter.addAccount(acc);
@@ -66,7 +63,7 @@ public class TrackingGraphParametersTest extends UnitTest {
     }
 
     @Test
-    void givenValid_trackingGraphJPA_whenCalling_toDomain_shouldReturn_DomainEntity(){
+    void givenValid_trackingGraphJPA_whenCalling_toDomain_shouldReturn_DomainEntity() {
         var jpa = TrackingGraphParameterJPAEntity.from(trackingGraphParameter);
         var entity = TrackingGraphParameterJPAEntity.from(jpa);
         Assertions.assertInstanceOf(TrackingGraphParameter.class, entity);

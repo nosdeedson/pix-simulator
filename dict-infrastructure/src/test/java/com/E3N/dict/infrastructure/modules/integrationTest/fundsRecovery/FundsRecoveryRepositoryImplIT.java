@@ -9,6 +9,7 @@ import com.E3N.dict.infrastructure.IntegrationTest;
 import com.E3N.dict.infrastructure.modules.fundsRecovery.FundsRecoveryRepositoryImpl;
 import com.E3N.dict.infrastructure.modules.fundsRecovery.trackingGraphParameter.TrackingGraphParameterImpl;
 import com.E3N.test.Owner.RandomKeysMock;
+import com.E3N.test.Owner.RandomParticipant;
 import com.E3N.test.fundsRecovery.ValidE2E;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -26,7 +27,8 @@ public class FundsRecoveryRepositoryImplIT extends IntegrationTest {
             RandomKeysMock.randomPhone(),
             ValidE2E.getE2E(),
             SituationType.ACCOUNT_TAKEOVER,
-            "anything"
+            "anything",
+            RandomParticipant.getParticipant()
     );
 
     @Autowired

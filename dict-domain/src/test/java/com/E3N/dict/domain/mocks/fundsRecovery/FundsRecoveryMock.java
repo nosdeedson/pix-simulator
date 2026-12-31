@@ -3,6 +3,7 @@ package com.E3N.dict.domain.mocks.fundsRecovery;
 import com.E3N.dict.domain.modules.fundsRecovery.FlowType;
 import com.E3N.dict.domain.modules.fundsRecovery.FundsRecovery;
 import com.E3N.dict.domain.modules.fundsRecovery.SituationType;
+import com.E3N.test.Owner.RandomParticipant;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -21,7 +22,7 @@ public class FundsRecoveryMock {
             String reportDetails
     ) {
        return FundsRecovery.getInstance(
-               email, flowType, phone, e2e, situationType, reportDetails
+               email, flowType, phone, e2e, situationType, reportDetails, RandomParticipant.getParticipant()
        );
     }
 

@@ -1,7 +1,7 @@
 package com.E3N.dict.service.trackingGraphParameters;
 
 import com.E3N.dict.domain.modules.ownership.owner.Owner;
-import com.E3N.dict.domain.modules.trackingGraphParameter.Account;
+import com.E3N.dict.domain.modules.trackingGraphParameter.FundsRecoveryAccount;
 import com.E3N.dict.domain.modules.trackingGraphParameter.Person;
 import com.E3N.dict.domain.modules.trackingGraphParameter.TrackingGraphParameter;
 import com.E3N.dict.domain.modules.trackingGraphParameter.Transaction;
@@ -10,7 +10,6 @@ import com.E3N.dict.service.fundsRecovery.TrackingGraphParametersDto;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
-import java.util.UUID;
 
 public class TrackingGraphParametersService {
 
@@ -24,10 +23,10 @@ public class TrackingGraphParametersService {
         );
     }
 
-    public static Account createAccount(Owner owner, final String accountNumber){
+    public static FundsRecoveryAccount createAccount(Owner owner, final String accountNumber){
         var acc = owner.getAccounts().stream().filter(it -> it.getNumber().getNumber().equals(accountNumber))
                     .findFirst();
-        return acc.map(account -> Account.getInstance(account.getId().toString(), owner.getId().toString(),
+        return acc.map(account -> FundsRecoveryAccount.getInstance(account.getId().toString(), owner.getId().toString(),
                 account.getParticipant().getParticipant(), account.getOpeningDate())).orElse(null);
     }
 

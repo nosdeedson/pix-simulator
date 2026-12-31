@@ -4,13 +4,13 @@ import com.E3N.dict.domain.Entity;
 
 import java.time.Instant;
 
-public class Account extends Entity {
+public class FundsRecoveryAccount extends Entity {
     private final String id;
     private final String ownerId;
     private final String participant;
     private final Instant openingDate;
 
-    private Account(String id, String ownerId, String participant, Instant openingDate) {
+    private FundsRecoveryAccount(String id, String ownerId, String participant, Instant openingDate) {
         super();
         this.id = id;
         this.ownerId = ownerId;
@@ -18,13 +18,13 @@ public class Account extends Entity {
         this.openingDate = openingDate;
     }
 
-    public static Account getInstance(
+    public static FundsRecoveryAccount getInstance(
             String id,
             String ownerId,
             String participant,
             Instant openingDate
     ) {
-        return new Account(id, ownerId, participant, openingDate);
+        return new FundsRecoveryAccount(id, ownerId, participant, openingDate);
     }
 
     @Override

@@ -1,11 +1,8 @@
 package com.E3N.dict.domain.modules.trackingGraphParameter;
 
 import com.E3N.dict.domain.Entity;
-import com.E3N.dict.domain.modules.fundsRecovery.FlowType;
-import com.E3N.dict.domain.shared.TypePerson;
 import com.E3N.dict.domain.validation.Notification;
 
-import javax.print.DocFlavor;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -20,7 +17,7 @@ public class TrackingGraphParameter extends Entity {
     private Integer maxHops;
     private final String fundsRecoveryId;
     private List<Person> persons;
-    private List<Account> accounts;
+    private List<FundsRecoveryAccount> accounts;
     private List<Transaction> transactions;
     private Notification notification;
 
@@ -104,7 +101,7 @@ public class TrackingGraphParameter extends Entity {
         persons.add(person);
     }
 
-    public void addAccount(Account account){
+    public void addAccount(FundsRecoveryAccount account){
         if (accounts == null){
             accounts = new ArrayList<>();
         }
@@ -154,7 +151,7 @@ public class TrackingGraphParameter extends Entity {
         return persons;
     }
 
-    public List<Account> getAccounts() {
+    public List<FundsRecoveryAccount> getAccounts() {
         return accounts;
     }
 

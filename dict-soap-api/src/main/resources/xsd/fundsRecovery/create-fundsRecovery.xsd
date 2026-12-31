@@ -17,6 +17,28 @@
         </xs:complexType>
     </xs:element>
 
+    <xs:element name="CreateFundsRecoveryResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:group ref="tns:ResponseCommon"/>
+                <xs:element name="FundsRecovery" type="tns:FundsRecoveryType"/>
+                <xs:element name="TrackingGraph" type="tns:TrackingGraphType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="TrackingGraphType">
+        <xs:sequence>
+            <xs:element name="FundsRecoveryId" type="xs:string"/>
+            <xs:element name="RootTransactionId" type="xs:string"/>
+            <xs:element name="CreationTime" type="xs:dateTime"/>
+            <xs:element name="Parameters" type="tns:ParametersType"/>
+            <xs:element name="Persons" type="tns:PersonsType"/>
+            <xs:element name="Accounts" type="tns:FundsRecoveryAccountsType"/>
+            <xs:element name="Transactions" type="tns:TransactionsType"/>
+        </xs:sequence>
+    </xs:complexType>
+
     <xs:complexType name="FundsRecoveryType">
         <xs:sequence>
             <xs:element name="RootTransactionId" type="xs:string"/>
@@ -25,8 +47,6 @@
             <xs:element name="ContactInformation" type="tns:ContactInformationType"/>
         </xs:sequence>
     </xs:complexType>
-
-    
 
     <xs:complexType name="ParametersType">
         <xs:sequence>
@@ -44,6 +64,12 @@
         </xs:sequence>
     </xs:complexType>
 
+    <xs:complexType name="TransactionsType">
+        <xs:sequence>
+            <xs:element name="Transactions" type="tns:TransactionType" minOccurs="1" maxOccurs="unbounded" />
+        </xs:sequence>
+    </xs:complexType>
+
     <xs:complexType name="TransactionType">
         <xs:sequence>
             <xs:element name="Id" type="xs:string"/>
@@ -55,12 +81,24 @@
         </xs:sequence>
     </xs:complexType>
 
-    <xs:complexType name="AccountType">
+    <xs:complexType name="FundsRecoveryAccountsType">
+        <xs:sequence>
+            <xs:element name="Accounts" type="tns:AccountType" minOccurs="1" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="FundsRecoveryAccountType">
         <xs:sequence>
             <xs:element name="Id" type="xs:string"/>
             <xs:element name="OwnerId" type="xs:string"/>
             <xs:element name="Participant" type="xs:string"/>
             <xs:element name="OpeningDate" type="xs:dateTime"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="PersonsType">
+        <xs:sequence>
+            <xs:element name="Persons" type="tns:PersonType" minOccurs="1" maxOccurs="unbounded"/>
         </xs:sequence>
     </xs:complexType>
 

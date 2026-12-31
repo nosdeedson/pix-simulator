@@ -10,7 +10,7 @@ public record TrackingGraphOutputDto(
         String hopWindow,
         Integer maxHops,
         List<Person> persons,
-        List<Account> accounts,
+        List<FundsRecoveryAccount> accounts,
         List<Transaction> transactions
 ) {
 
@@ -22,7 +22,7 @@ public record TrackingGraphOutputDto(
                 tgp.getHopWindow(),
                 tgp.getMaxHops(),
                 tgp.getPersons().stream().map(it -> new Person(it.getId().toString(), it.getTypePerson())).toList(),
-                Account.getAccount(tgp.getAccounts()),
+                FundsRecoveryAccount.getAccount(tgp.getAccounts()),
                 Transaction.getTransaction(tgp.getTransactions())
         );
     }

@@ -38,6 +38,9 @@ public class FundsRecoveryJPAEntity extends GenericEntity {
     @Enumerated(EnumType.STRING)
     private FundsRecoveryStatus status;
 
+    @Column(name = "reporter_participant", nullable = false)
+    private String reporterParticipant;
+
     public FundsRecoveryJPAEntity() {
     }
 
@@ -53,7 +56,8 @@ public class FundsRecoveryJPAEntity extends GenericEntity {
                 jpaEntity.getRootTransactionId(),
                 jpaEntity.getSituationType(),
                 jpaEntity.reportDetails,
-                jpaEntity.getStatus()
+                jpaEntity.getStatus(),
+                jpaEntity.reporterParticipant
         );
     }
 
@@ -70,6 +74,7 @@ public class FundsRecoveryJPAEntity extends GenericEntity {
         fr.rootTransactionId = fundsRecovery.getRootTransactionId();
         fr.situationType = fundsRecovery.getSituationType();
         fr.setStatus(fundsRecovery.getStatus());
+        fr.setReporterParticipant(fundsRecovery.getReporterParticipant());
         return fr;
     }
 
@@ -131,5 +136,17 @@ public class FundsRecoveryJPAEntity extends GenericEntity {
 
     public FlowType getFlowType() {
         return flowType;
+    }
+
+    public void setFlowType(FlowType flowType) {
+        this.flowType = flowType;
+    }
+
+    public String getReporterParticipant() {
+        return reporterParticipant;
+    }
+
+    public void setReporterParticipant(String reporterParticipant) {
+        this.reporterParticipant = reporterParticipant;
     }
 }

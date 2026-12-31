@@ -6,6 +6,7 @@ import com.E3N.dict.domain.modules.fundsRecovery.SituationType;
 import com.E3N.dict.infrastructure.UnitTest;
 import com.E3N.dict.infrastructure.modules.fundsRecovery.FundsRecoveryJPAEntity;
 import com.E3N.test.Owner.RandomKeysMock;
+import com.E3N.test.Owner.RandomParticipant;
 import com.E3N.test.fundsRecovery.ValidE2E;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -20,7 +21,8 @@ public class FundsRecoveryTest extends UnitTest {
             RandomKeysMock.randomPhone(),
             ValidE2E.getE2E(),
             SituationType.ACCOUNT_TAKEOVER,
-            "anything"
+            "anything",
+            RandomParticipant.getParticipant()
     );
 
     @Test

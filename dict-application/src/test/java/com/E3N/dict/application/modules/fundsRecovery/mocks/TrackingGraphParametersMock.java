@@ -2,11 +2,10 @@ package com.E3N.dict.application.modules.fundsRecovery.mocks;
 
 import com.E3N.dict.application.gateway.pix.PixInfoDto;
 import com.E3N.dict.domain.modules.ownership.owner.Owner;
-import com.E3N.dict.domain.modules.trackingGraphParameter.Account;
+import com.E3N.dict.domain.modules.trackingGraphParameter.FundsRecoveryAccount;
 import com.E3N.dict.domain.modules.trackingGraphParameter.Person;
 import com.E3N.dict.domain.modules.trackingGraphParameter.TrackingGraphParameter;
 import com.E3N.dict.domain.modules.trackingGraphParameter.Transaction;
-import com.E3N.dict.service.fundsRecovery.FundsRecoveryDto;
 import com.E3N.dict.service.fundsRecovery.TrackingGraphParametersDto;
 
 import java.math.BigDecimal;
@@ -47,8 +46,8 @@ public final class TrackingGraphParametersMock {
         return Person.getInstance(owner.getId().toString(), owner.getType());
     }
 
-    private static Account getAccount(Owner owner){
-        return Account.getInstance(
+    private static FundsRecoveryAccount getAccount(Owner owner){
+        return FundsRecoveryAccount.getInstance(
           owner.getAccounts().getFirst().getId().toString(),
           owner.getId().toString(),
           owner.getAccounts().getFirst().getParticipant().getParticipant(),

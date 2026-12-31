@@ -1,6 +1,6 @@
 package com.E3N.dict.domain.mocks.fundsRecovery;
 
-import com.E3N.dict.domain.modules.trackingGraphParameter.Account;
+import com.E3N.dict.domain.modules.trackingGraphParameter.FundsRecoveryAccount;
 import com.E3N.dict.domain.modules.trackingGraphParameter.Person;
 import com.E3N.dict.domain.modules.trackingGraphParameter.Transaction;
 import com.E3N.dict.domain.shared.TypePerson;
@@ -13,8 +13,8 @@ import java.util.UUID;
 
 public final class TrackingGraphTrackedInformationMock {
 
-    public static Account getAccount(){
-        return Account.getInstance(
+    public static FundsRecoveryAccount getAccount(){
+        return FundsRecoveryAccount.getInstance(
                 UUID.randomUUID().toString(),
                 UUID.randomUUID().toString(),
                 RandomParticipant.getParticipant(),

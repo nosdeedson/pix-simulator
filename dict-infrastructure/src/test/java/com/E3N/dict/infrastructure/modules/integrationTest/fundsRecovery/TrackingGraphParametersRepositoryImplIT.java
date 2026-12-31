@@ -3,7 +3,7 @@ package com.E3N.dict.infrastructure.modules.integrationTest.fundsRecovery;
 import com.E3N.dict.domain.modules.fundsRecovery.FlowType;
 import com.E3N.dict.domain.modules.fundsRecovery.FundsRecovery;
 import com.E3N.dict.domain.modules.fundsRecovery.SituationType;
-import com.E3N.dict.domain.modules.trackingGraphParameter.Account;
+import com.E3N.dict.domain.modules.trackingGraphParameter.FundsRecoveryAccount;
 import com.E3N.dict.domain.modules.trackingGraphParameter.Person;
 import com.E3N.dict.domain.modules.trackingGraphParameter.TrackingGraphParameter;
 import com.E3N.dict.domain.modules.trackingGraphParameter.Transaction;
@@ -32,7 +32,8 @@ public class TrackingGraphParametersRepositoryImplIT extends IntegrationTest {
             RandomKeysMock.randomPhone(),
             ValidE2E.getE2E(),
             SituationType.ACCOUNT_TAKEOVER,
-            "anything"
+            "anything",
+            RandomParticipant.getParticipant()
     );
 
     TrackingGraphParameter getTrackingGraph(String fundsRecoveryId) {
@@ -50,7 +51,7 @@ public class TrackingGraphParametersRepositoryImplIT extends IntegrationTest {
 
     Person p = Person.getInstance(UUID.randomUUID().toString(), TypePerson.NATURAL_PERSON);
 
-    Account acc = Account.getInstance(UUID.randomUUID().toString(), UUID.randomUUID().toString(), RandomParticipant.getParticipant(), Instant.now());
+    FundsRecoveryAccount acc = FundsRecoveryAccount.getInstance(UUID.randomUUID().toString(), UUID.randomUUID().toString(), RandomParticipant.getParticipant(), Instant.now());
 
 
     @Autowired

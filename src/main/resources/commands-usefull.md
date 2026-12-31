@@ -21,3 +21,6 @@
 ### to see the dependencies of a module
 **mvn dependency:analyze**
 **mvn clean compile dependency:analyze**
+
+### this command will build all the modules so the dependencies will between modules will work and the command will put the jars in .m2 in the local machine
+**mvn clean install -DskipTests**

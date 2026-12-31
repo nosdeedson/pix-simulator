@@ -1,6 +1,6 @@
 package com.E3N.dict.infrastructure.modules.fundsRecovery.trackingGraphInformation;
 
-import com.E3N.dict.domain.modules.trackingGraphParameter.Account;
+import com.E3N.dict.domain.modules.trackingGraphParameter.FundsRecoveryAccount;
 import com.E3N.dict.infrastructure.GenericEntity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
@@ -9,17 +9,17 @@ import java.time.Instant;
 
 @Entity(name = "AccountTrackingGraph")
 @Table(name = "account_tracking_graph")
-public class AccountJPAEntity extends GenericEntity {
+public class FundsRecoveryAccountJPAEntity extends GenericEntity {
 
     private String accountId;
     private String ownerId;
     private String participant;
     private Instant openingDate;
 
-    public AccountJPAEntity() {
+    public FundsRecoveryAccountJPAEntity() {
     }
 
-    public AccountJPAEntity(String id, Instant createdAt, Instant updatedAt, Instant deletedAt, String accountId, String ownerId, String participant, Instant openingDate) {
+    public FundsRecoveryAccountJPAEntity(String id, Instant createdAt, Instant updatedAt, Instant deletedAt, String accountId, String ownerId, String participant, Instant openingDate) {
         super(id, createdAt, updatedAt, deletedAt);
         this.accountId = accountId;
         this.ownerId = ownerId;
@@ -27,8 +27,8 @@ public class AccountJPAEntity extends GenericEntity {
         this.openingDate = openingDate;
     }
 
-    public static AccountJPAEntity from(Account account){
-        var entity = new AccountJPAEntity();
+    public static FundsRecoveryAccountJPAEntity from(FundsRecoveryAccount account){
+        var entity = new FundsRecoveryAccountJPAEntity();
         entity.setId(account.getId().toString());
         entity.setCreatedAt(account.getCreatedAt());
         entity.setUpdatedAt(account.getUpdatedAt());
@@ -40,8 +40,8 @@ public class AccountJPAEntity extends GenericEntity {
         return entity;
     }
 
-    public static Account from(AccountJPAEntity jpaEntity){
-        return Account.getInstance(jpaEntity.getAccountId(), jpaEntity.getOwnerId(), jpaEntity.getParticipant(), jpaEntity.getOpeningDate());
+    public static FundsRecoveryAccount from(FundsRecoveryAccountJPAEntity jpaEntity){
+        return FundsRecoveryAccount.getInstance(jpaEntity.getAccountId(), jpaEntity.getOwnerId(), jpaEntity.getParticipant(), jpaEntity.getOpeningDate());
     }
 
     public String getAccountId() {

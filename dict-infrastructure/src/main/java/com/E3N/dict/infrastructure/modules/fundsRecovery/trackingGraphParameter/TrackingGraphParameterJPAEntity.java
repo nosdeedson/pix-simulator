@@ -2,7 +2,7 @@ package com.E3N.dict.infrastructure.modules.fundsRecovery.trackingGraphParameter
 
 import com.E3N.dict.domain.modules.trackingGraphParameter.TrackingGraphParameter;
 import com.E3N.dict.infrastructure.GenericEntity;
-import com.E3N.dict.infrastructure.modules.fundsRecovery.trackingGraphInformation.AccountJPAEntity;
+import com.E3N.dict.infrastructure.modules.fundsRecovery.trackingGraphInformation.FundsRecoveryAccountJPAEntity;
 import com.E3N.dict.infrastructure.modules.fundsRecovery.trackingGraphInformation.PersonJPAEntity;
 import com.E3N.dict.infrastructure.modules.fundsRecovery.trackingGraphInformation.TransactionJPAEntity;
 import jakarta.persistence.*;
@@ -37,7 +37,7 @@ public class TrackingGraphParameterJPAEntity extends GenericEntity {
 
     @OneToMany(cascade = CascadeType.ALL)
     @JoinColumn(name = "tracking_graph_id")
-    private List<AccountJPAEntity> accounts;
+    private List<FundsRecoveryAccountJPAEntity> accounts;
 
     @OneToMany(cascade = CascadeType.ALL)
     @JoinColumn(name = "tracking_graph_id")
@@ -59,7 +59,7 @@ public class TrackingGraphParameterJPAEntity extends GenericEntity {
         tgp.fundsRecoveryId = tracking.getFundsRecoveryId();
         if (tracking.getAccounts() != null){
             if (tgp.getAccounts() == null) tgp.accounts = new ArrayList<>();
-            var accountJPAEntities  = tracking.getAccounts().stream().map(AccountJPAEntity::from).toList();
+            var accountJPAEntities  = tracking.getAccounts().stream().map(FundsRecoveryAccountJPAEntity::from).toList();
             tgp.setAccounts(accountJPAEntities);
         }
         if (tracking.getPersons() != null){
@@ -88,7 +88,7 @@ public class TrackingGraphParameterJPAEntity extends GenericEntity {
                 jpaEntity.getFundsRecoveryId()
         );
         if (jpaEntity.getAccounts() != null) {
-            jpaEntity.getAccounts().forEach(it -> graph.addAccount(AccountJPAEntity.from(it)));
+            jpaEntity.getAccounts().forEach(it -> graph.addAccount(FundsRecoveryAccountJPAEntity.from(it)));
         }
         if (jpaEntity.getPersons() != null) {
             jpaEntity.getPersons().forEach(it -> graph.addPerson(PersonJPAEntity.from(it)));
@@ -147,11 +147,11 @@ public class TrackingGraphParameterJPAEntity extends GenericEntity {
         this.persons = persons;
     }
 
-    public List<AccountJPAEntity> getAccounts() {
+    public List<FundsRecoveryAccountJPAEntity> getAccounts() {
         return accounts;
     }
 
-    public void setAccounts(List<AccountJPAEntity> accounts) {
+    public void setAccounts(List<FundsRecoveryAccountJPAEntity> accounts) {
         this.accounts = accounts;
     }
 
