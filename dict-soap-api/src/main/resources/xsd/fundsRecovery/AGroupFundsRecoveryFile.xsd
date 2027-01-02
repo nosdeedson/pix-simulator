@@ -4,4 +4,5 @@
            targetNamespace="http://pix.com/soap/contract"
            elementFormDefault="qualified">
     <xs:include schemaLocation="create-fundsRecovery.xsd"/>
+    <xs:include schemaLocation="get-fundsRecovery.xsd"/>
 </xs:schema>

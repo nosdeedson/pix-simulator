@@ -1,6 +1,7 @@
 package com.E3N.dict.soap.endpoints;
 
 import com.E3N.dict.application.fundsRecovery.CreateFundsRecoveryUseCase;
+import com.E3N.dict.application.fundsRecovery.GetFundsRecoveryUseCase;
 import com.E3N.dict.application.fundsRecovery.dto.outPut.FundsRecoveryOutputDto;
 import com.E3N.dict.application.gateway.pix.PixGateway;
 import com.E3N.dict.domain.validation.Notification;
@@ -10,9 +11,12 @@ import com.E3N.dict.infrastructure.modules.ownership.owner.OwnerRepositoryImpl;
 import com.E3N.dict.service.Either;
 import com.E3N.dict.soap.contract.CreateFundsRecoveryRequest;
 import com.E3N.dict.soap.contract.CreateFundsRecoveryResponse;
+import com.E3N.dict.soap.contract.GetFundsRecoveryRequest;
+import com.E3N.dict.soap.contract.GetFundsRecoveryResponse;
 import com.E3N.dict.soap.exceptionHandler.HandleError;
 import com.E3N.dict.soap.exceptionHandler.SoapFaultException;
 import com.E3N.dict.soap.mapper.fundsRecovery.DtoToCreateFundsRecoveryResponseMapper;
+import com.E3N.dict.soap.mapper.fundsRecovery.DtoToGetFundsRecoveryResponseMapper;
 import com.E3N.dict.soap.mapper.fundsRecovery.FundsRecoveryToDtoMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.ws.server.endpoint.annotation.Endpoint;
@@ -57,6 +61,24 @@ public class FundsRecovery {
                         throw new SoapFaultException("Invalid request", notification);
                     },
                     DtoToCreateFundsRecoveryResponseMapper::toResponse
+            );
+        } catch (Exception e) {
+            throw HandleError.handleError(e);
+        }
+    }
+
+    @PayloadRoot(namespace = NAME_SPACE_URI, localPart = "GetFundsRecoveryRequest")
+    @ResponsePayload
+    @SoapAction(SOAP_ACTION_PREFIX + "GetFundsRecoveryRequest")
+    public GetFundsRecoveryResponse getFundsRecoveryResponse(@RequestPayload GetFundsRecoveryRequest request){
+        try {
+            GetFundsRecoveryUseCase useCase = new GetFundsRecoveryUseCase(recoveryRepository, trackingGraphParameterRepository);
+            Either<Notification, FundsRecoveryOutputDto> result = useCase.execute(request.getFundsRecoveryId());
+            return result.fold(
+                    notification -> {
+                        throw new SoapFaultException("Invalid request", notification);
+                    },
+                    DtoToGetFundsRecoveryResponseMapper::getFundsRecoveryResponse
             );
         } catch (Exception e) {
             throw HandleError.handleError(e);

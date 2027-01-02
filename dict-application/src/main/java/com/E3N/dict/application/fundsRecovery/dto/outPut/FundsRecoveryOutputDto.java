@@ -15,7 +15,9 @@ public record FundsRecoveryOutputDto(
         String reporterParticipant,
         Instant createdTime,
         Instant lastModified,
-        TrackingGraphOutputDto trackingGraph
+        TrackingGraphOutputDto trackingGraph,
+        String email,
+        String phone
 ) {
 
     public static FundsRecoveryOutputDto getOutput(FundsRecovery fundsRecovery, TrackingGraphParameter graphParameter){
@@ -27,7 +29,9 @@ public record FundsRecoveryOutputDto(
                 fundsRecovery.getReporterParticipant(),
                 fundsRecovery.getCreatedAt(),
                 fundsRecovery.getUpdatedAt(),
-                TrackingGraphOutputDto.getTrackingGraphOutputDto(graphParameter)
+                TrackingGraphOutputDto.getTrackingGraphOutputDto(graphParameter),
+                fundsRecovery.getEmail(),
+                fundsRecovery.getPhone()
         );
     }
 }

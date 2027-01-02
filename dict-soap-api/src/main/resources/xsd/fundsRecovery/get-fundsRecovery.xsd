@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://pix.com/soap/contract"
+           targetNamespace="http://pix.com/soap/contract"
+           elementFormDefault="qualified">
+
+    <xs:include schemaLocation="../generics/commonsType.xsd"/>
+    <xs:include schemaLocation="create-fundsRecovery.xsd"/>
+
+    <xs:element name="GetFundsRecoveryRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="FundsRecoveryId" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="GetFundsRecoveryResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:group ref="tns:ResponseCommon"/>
+                <xs:element name="FundsRecovery" type="tns:FundsRecoveryType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+
+</xs:schema>
