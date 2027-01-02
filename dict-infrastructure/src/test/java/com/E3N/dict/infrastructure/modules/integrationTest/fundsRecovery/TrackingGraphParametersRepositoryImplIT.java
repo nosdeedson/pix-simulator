@@ -117,4 +117,18 @@ public class TrackingGraphParametersRepositoryImplIT extends IntegrationTest {
         Assertions.assertNotNull(trackingGraphParameter.getAccounts());
         Assertions.assertNotNull(trackingGraphParameter.getPersons());
     }
+
+    @Test
+    void givenValidFundsRecoveryId_whenCalling_findByFundsRecoveryId_shouldReturnTrackingGraph(){
+        var expectedFundsRecoveryId = fundsRecovery.getId().toString();
+        recoveryRepository.save(fundsRecovery);
+        var trackGraph = getTrackingGraph(fundsRecovery.getId().toString());
+        trackGraph.addTransaction(t);
+        trackGraph.addAccount(acc);
+        trackGraph.addPerson(p);
+        repository.save(trackGraph);
+        var savedGraph = repository.findByFundsRecoveryId(expectedFundsRecoveryId);
+        Assertions.assertNotNull(savedGraph);
+        Assertions.assertInstanceOf(TrackingGraphParameter.class, savedGraph);
+    }
 }

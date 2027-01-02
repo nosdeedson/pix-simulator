@@ -48,4 +48,10 @@ public class TrackingGraphParameterRepositoryImpl implements TrackingGraphParame
         var tgp = TrackingGraphParameterJPAEntity.from(entity);
         return TrackingGraphParameterJPAEntity.from(this.graphParameterJPARepository.save(tgp));
     }
+
+    @Override
+    public TrackingGraphParameter findByFundsRecoveryId(String fundsRecoveryId) {
+        var optionalTrackingGraphParameterJPA = this.graphParameterJPARepository.findByFundsRecoveryId(fundsRecoveryId);
+        return optionalTrackingGraphParameterJPA.map(TrackingGraphParameterJPAEntity::from).orElse(null);
+    }
 }
