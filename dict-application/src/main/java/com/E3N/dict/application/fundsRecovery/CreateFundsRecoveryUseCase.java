@@ -1,6 +1,5 @@
 package com.E3N.dict.application.fundsRecovery;
 
-import com.E3N.dict.application.fundsRecovery.dto.input.CreateFundsRecoveryDto;
 import com.E3N.dict.application.fundsRecovery.dto.outPut.FundsRecoveryOutputDto;
 import com.E3N.dict.application.gateway.pix.PixGateway;
 import com.E3N.dict.domain.modules.fundsRecovery.FlowType;

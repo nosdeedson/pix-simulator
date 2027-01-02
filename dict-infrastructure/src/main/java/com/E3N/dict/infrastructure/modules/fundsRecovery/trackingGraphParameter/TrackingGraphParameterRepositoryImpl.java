@@ -10,11 +10,11 @@ import java.util.UUID;
 
 
 @Component
-public class TrackingGraphParameterImpl implements TrackingGraphParameterRepositoryInterface {
+public class TrackingGraphParameterRepositoryImpl implements TrackingGraphParameterRepositoryInterface {
 
     private final TrackingGraphParameterJPARepository graphParameterJPARepository;
 
-    public TrackingGraphParameterImpl(TrackingGraphParameterJPARepository graphParameterJPARepository) {
+    public TrackingGraphParameterRepositoryImpl(TrackingGraphParameterJPARepository graphParameterJPARepository) {
         this.graphParameterJPARepository = graphParameterJPARepository;
     }
 

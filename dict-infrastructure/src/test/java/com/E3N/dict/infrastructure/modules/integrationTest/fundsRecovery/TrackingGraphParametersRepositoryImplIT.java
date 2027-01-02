@@ -10,7 +10,7 @@ import com.E3N.dict.domain.modules.trackingGraphParameter.Transaction;
 import com.E3N.dict.domain.shared.TypePerson;
 import com.E3N.dict.infrastructure.IntegrationTest;
 import com.E3N.dict.infrastructure.modules.fundsRecovery.FundsRecoveryRepositoryImpl;
-import com.E3N.dict.infrastructure.modules.fundsRecovery.trackingGraphParameter.TrackingGraphParameterImpl;
+import com.E3N.dict.infrastructure.modules.fundsRecovery.trackingGraphParameter.TrackingGraphParameterRepositoryImpl;
 import com.E3N.test.Owner.RandomKeysMock;
 import com.E3N.test.Owner.RandomParticipant;
 import com.E3N.test.fundsRecovery.ValidE2E;
@@ -55,7 +55,7 @@ public class TrackingGraphParametersRepositoryImplIT extends IntegrationTest {
 
 
     @Autowired
-    private TrackingGraphParameterImpl repository;
+    private TrackingGraphParameterRepositoryImpl repository;
 
     @Autowired
     private FundsRecoveryRepositoryImpl recoveryRepository;

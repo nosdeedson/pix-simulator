@@ -43,15 +43,21 @@
         <xs:sequence>
             <xs:element name="RootTransactionId" type="xs:string"/>
             <xs:element name="SituationType" type="tns:SituationType"/>
-            <xs:element name="ReportDetails" type="xs:string"/>
-            <xs:element name="ContactInformation" type="tns:ContactInformationType"/>
+            <xs:element name="Id" type="xs:string"/>
+            <xs:element name="Status" type="tns:FundsRecoveryStatus"/>
+            <xs:element name="ReporterParticipant" type="xs:string"/>
+            <xs:element name="ReportDetails" type="xs:string" minOccurs="0"/>
+            <xs:element name="ContactInformation" type="tns:ContactInformationType" minOccurs="0"/>
+            <xs:element name="FlowType" type="tns:FlowType" minOccurs="0"/>
+            <xs:element name="CreationTime" type="xs:dateTime" minOccurs="0"/>
+            <xs:element name="LastModified" type="xs:dateTime" minOccurs="0"/>
         </xs:sequence>
     </xs:complexType>
 
     <xs:complexType name="ParametersType">
         <xs:sequence>
             <xs:element name="MinTransactionAmount" type="xs:decimal"/>
-            <xs:element name="MaxTransaction" type="xs:integer"/>
+            <xs:element name="MaxTransaction" type="xs:int"/>
             <xs:element name="HopWindow" type="xs:string"/>
             <xs:element name="MaxHops" type="xs:int"/>
         </xs:sequence>
@@ -83,7 +89,7 @@
 
     <xs:complexType name="FundsRecoveryAccountsType">
         <xs:sequence>
-            <xs:element name="Accounts" type="tns:AccountType" minOccurs="1" maxOccurs="unbounded"/>
+            <xs:element name="Accounts" type="tns:FundsRecoveryAccountType" minOccurs="1" maxOccurs="unbounded"/>
         </xs:sequence>
     </xs:complexType>
 
@@ -117,6 +123,25 @@
             <xs:enumeration value="FRAUDULENT_ACCESS"/>
             <xs:enumeration value="OTHER"/>
             <xs:enumeration value="UNKNOW"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+    <xs:simpleType name="FlowType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="INTERACTIVE"/>
+            <xs:enumeration value="AUTOMATED"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="FundsRecoveryStatus">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="CREATED"/>
+            <xs:enumeration value="TRACKED"/>
+            <xs:enumeration value="AWAITING_ANALYSIS"/>
+            <xs:enumeration value="ANALYSED"/>
+            <xs:enumeration value="REFUNDING"/>
+            <xs:enumeration value="COMPLETED"/>
+            <xs:enumeration value="CANCELLED"/>
         </xs:restriction>
     </xs:simpleType>
 </xs:schema>

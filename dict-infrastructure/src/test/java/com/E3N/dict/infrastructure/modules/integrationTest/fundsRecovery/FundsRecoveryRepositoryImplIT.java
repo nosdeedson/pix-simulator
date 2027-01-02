@@ -4,10 +4,8 @@ import com.E3N.dict.domain.modules.fundsRecovery.FundsRecovery;
 import com.E3N.dict.domain.modules.fundsRecovery.FundsRecoveryStatus;
 import com.E3N.dict.domain.modules.fundsRecovery.SituationType;
 import com.E3N.dict.domain.modules.fundsRecovery.FlowType;
-import com.E3N.dict.domain.modules.trackingGraphParameter.TrackingGraphParameter;
 import com.E3N.dict.infrastructure.IntegrationTest;
 import com.E3N.dict.infrastructure.modules.fundsRecovery.FundsRecoveryRepositoryImpl;
-import com.E3N.dict.infrastructure.modules.fundsRecovery.trackingGraphParameter.TrackingGraphParameterImpl;
 import com.E3N.test.Owner.RandomKeysMock;
 import com.E3N.test.Owner.RandomParticipant;
 import com.E3N.test.fundsRecovery.ValidE2E;
@@ -15,9 +13,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import java.math.BigDecimal;
 import java.util.List;
-import java.util.UUID;
 
 public class FundsRecoveryRepositoryImplIT extends IntegrationTest {
 

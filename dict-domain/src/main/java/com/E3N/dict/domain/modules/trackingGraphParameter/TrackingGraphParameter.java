@@ -90,7 +90,8 @@ public class TrackingGraphParameter extends Entity {
                 minTransactionAmount,
                 maxTransactions,
                 hopWindow,
-                maxHops, fundsRecoveryId
+                maxHops,
+                fundsRecoveryId
         );
     }
 

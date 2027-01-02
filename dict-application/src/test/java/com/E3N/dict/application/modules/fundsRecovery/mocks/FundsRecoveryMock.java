@@ -47,5 +47,4 @@ public final class FundsRecoveryMock {
         return new ContactInformationDto(RandomKeysMock.randomEmails(), RandomKeysMock.randomPhone());
     }
 
-
 }
